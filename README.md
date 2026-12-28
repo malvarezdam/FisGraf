@@ -10,9 +10,23 @@ Convierte las mediciones de un Excel o CSV en un **gráfico con calidad de publi
 
 Incluye una herramienta para que **Claude**, **ChatGPT** (Codex) y **Gemini** (Gemini CLI) hagan los mismos ajustes y gráficos. Si solo necesitas propagar errores, existe **[FisErr](https://github.com/malvarezdam/FisErr)**, un programa aparte.
 
-**Contenido:** [Descargas](#descargas) · [Gráficos y ajustes](#gráficos-y-ajustes) · [Cómo escribir ecuaciones](#cómo-escribir-ecuaciones) · [Cómo leer los resultados](#cómo-leer-los-resultados) · [Usarlo con una IA](#usarlo-con-una-ia) · [Cómo pedirle las cosas a la IA](#cómo-pedirle-las-cosas-a-la-ia) · [Problemas frecuentes](#problemas-frecuentes) · [Cómo citar](#cómo-citar) · [Compilar](#compilar-desde-el-código)
+**Contenido:** [¿FisGraf o FisErr?](#fisgraf-o-fiserr) · [Descargas](#descargas) · [Gráficos y ajustes](#gráficos-y-ajustes) · [Cómo escribir ecuaciones](#cómo-escribir-ecuaciones) · [Cómo leer los resultados](#cómo-leer-los-resultados) · [Usarlo con una IA](#usarlo-con-una-ia) · [Cómo pedirle las cosas a la IA](#cómo-pedirle-las-cosas-a-la-ia) · [Problemas frecuentes](#problemas-frecuentes) · [Cómo citar](#cómo-citar) · [Compilar](#compilar-desde-el-código)
 
 > **English:** FisGraf turns lab data from Excel or CSV into publication-quality LaTeX plots with fits, error bars and parameter uncertainties. Open the **Idioma / Language** menu and choose **English**. Free to use, always citing the author ([LICENSE](LICENSE)). In English, numbers use a decimal point. Manual: [FisGraf manual (PDF)](manual/Manual_FisGraf_EN.pdf).
+
+## ¿FisGraf o FisErr?
+
+| | **FisGraf** (este) | **[FisErr](https://github.com/malvarezdam/FisErr)** |
+|---|---|---|
+| **Para qué** | Analizar una tabla de datos y hacer el gráfico | Obtener el error de una magnitud calculada con una fórmula |
+| **Partes de** | Un Excel o CSV con mediciones | Una ecuación y el valor ± σ de cada medición |
+| Barras de error y ajuste de modelos (parámetros ± σ, R², χ²) | Sí | No |
+| Gráficos en LaTeX, PDF, PNG y SVG | Sí | No |
+| Propagación de errores (cinco métodos, función del error) | Sí, en la pestaña **Propagación** | Sí, es todo el programa |
+| Necesita MiKTeX o TeX Live | Solo para la vista LaTeX y para exportar | No |
+| Skill para IA | `fisgraf`: ajustes y gráficos | `fiserr`: propagación de errores |
+
+FisGraf ya incluye la calculadora de errores: con él no necesitas FisErr. FisErr es la opción ligera para quien solo quiere propagar errores, sin gráficos. La excepción es la IA: la propagación solo está en la skill `fiserr`.
 
 ## Descargas
 
