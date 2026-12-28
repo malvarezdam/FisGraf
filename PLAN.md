@@ -443,3 +443,5 @@ Copia el mensaje de la fase en un chat nuevo abierto **en esta carpeta**. `CLAUD
   - Un solo manual por idioma: `manual/Manual_FisGraf.pdf` y `manual/Manual_FisGraf_EN.pdf`.
   - Descargas con nombres nuevos: `FisGraf-portable.zip`, `FisGraf_Claude.zip`, `FisGraf_ChatGPT-Codex.zip`, `FisGraf_Gemini.zip` y `fisgraf-cli.exe`. El marketplace del plugin se llama `fisgraf`.
   - La versión sigue siendo 1.0.0.
+- [x] **Repositorio de GitHub personalizado** (pedido del usuario, 2026-12-28)
+  - README con cabecera propia (logo, insignias en el color de FisGraf y enlaces directos), descripción, temas y etiquetas de issues propios.

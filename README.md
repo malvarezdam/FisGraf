@@ -1,8 +1,29 @@
-# FisGraf
+<p align="center"><img src="assets/logo.png" width="140" alt="Logo de FisGraf"></p>
+
+<h1 align="center">FisGraf</h1>
+
+<p align="center"><b>De tu Excel de laboratorio a un gráfico en LaTeX, con ajustes e incertidumbres</b></p>
+
+<p align="center">
+  <a href="https://github.com/malvarezdam/FisGraf/releases/latest"><img src="https://img.shields.io/github/v/release/malvarezdam/FisGraf?label=versi%C3%B3n&color=1E3A66" alt="Última versión"></a>
+  <a href="#descargas"><img src="https://img.shields.io/badge/Windows-10%20y%2011-1E3A66" alt="Windows: 10 y 11"></a>
+  <a href="#compilar-desde-el-código"><img src="https://img.shields.io/badge/hecho%20en-Rust-1E3A66?logo=rust" alt="hecho en: Rust"></a>
+  <a href="#compilar-desde-el-código"><img src="https://img.shields.io/badge/validado%20con-NIST%20StRD-1E3A66" alt="validado con: NIST StRD"></a>
+  <a href="#descargas"><img src="https://img.shields.io/badge/idioma-espa%C3%B1ol%20%7C%20English-1E3A66" alt="idioma: español | English"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/uso-gratuito%2C%20citando%20al%20autor-FFA412" alt="uso: gratuito, citando al autor"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/malvarezdam/FisGraf/releases/latest/download/FisGraf-portable.zip"><b>⬇ Descargar FisGraf</b></a> ·
+  <a href="manual/Manual_FisGraf.pdf">Manual</a> ·
+  <a href="manual/Manual_FisGraf_EN.pdf">Manual in English</a> ·
+  <a href="#usarlo-con-una-ia">Usarlo con una IA</a> ·
+  <a href="#cómo-citar">Cómo citar</a>
+</p>
 
 **© 2026 Martín Álvarez de Araya.** Todos los derechos reservados. El uso es **gratuito** y siempre se debe **citar al autor**. Está prohibido venderlo, presentarlo como propio, copiar o modificar su código y usarlo para entrenar IA. Ver [LICENSE](LICENSE).
 
-<p align="center"><img src="assets/logo.png" width="110" alt="Logo de FisGraf"></p>
+---
 
 Convierte las mediciones de un Excel o CSV en un **gráfico con calidad de publicación**: ajusta modelos teóricos, calcula el error de cada parámetro y exporta en **LaTeX (pgfplots)**, PDF, PNG o SVG. La lógica numérica está escrita en Rust y validada con los datos certificados del NIST.
 
