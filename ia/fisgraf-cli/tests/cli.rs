@@ -27,38 +27,6 @@ fn temp(name: &str) -> PathBuf {
 }
 
 #[test]
-fn errores_from_stdin() {
-    let input = r#"{
-        "nombre": "g", "unidad": "m/s^2", "ecuacion": "4*pi^2*L/T^2",
-        "variables": { "L": [1.0, 0.001], "T": { "valor": 2.007, "sigma": 0.005 } },
-        "metodo": "monte_carlo", "muestras": 20000
-    }"#;
-    let (ok, v) = cli(&["errores", "-"], Some(input));
-    assert!(ok, "{v}");
-    assert_eq!(v["resultado"], "g = 9,80 ± 0,05 m/s^2");
-    assert_eq!(v["metodo"], "monte_carlo");
-    assert_eq!(v["metodos"].as_array().unwrap().len(), 5);
-    assert_eq!(v["derivadas"]["T"], "-8*pi^2*L/T^3");
-    assert!(v["funcion_error"].as_str().unwrap().starts_with("sqrt("));
-    assert!(v["presupuesto"][1]["aporte_pct"].as_f64().unwrap() > 95.0);
-}
-
-#[test]
-fn errores_with_constants_and_bad_input() {
-    let input = r#"{ "ecuacion": "k*x", "variables": { "x": [2, 0.1] }, "constantes": { "k": 3 }, "coma_decimal": false }"#;
-    let (ok, v) = cli(&["errores", "-"], Some(input));
-    assert!(ok);
-    assert_eq!(v["resultado"], "f = 6.00 ± 0.30");
-
-    let (ok, v) = cli(&["errores", "-"], Some(r#"{ "ecuacion": "x*y", "variables": { "x": [1, 0.1] } }"#));
-    assert!(!ok);
-    assert!(v["error"].as_str().unwrap().contains("nombres sin definir: y"), "{v}");
-    let (ok, v) = cli(&["errores", "-"], Some(r#"{ "ecuacion": "x", "variabels": {} }"#));
-    assert!(!ok);
-    assert!(v["error"].as_str().unwrap().contains("variabels"), "{v}");
-}
-
-#[test]
 fn ajustar_inline_and_csv() {
     let input = r#"{
         "datos": { "x": [1, 2, 3, 4, 5], "y": [2.1, 3.9, 6.2, 7.8, 10.1], "sy": [0.2, 0.2, 0.2, 0.2, 0.2] },
@@ -88,7 +56,7 @@ fn ajustar_inline_and_csv() {
 
 #[test]
 fn grafico_from_project() {
-    let project = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../graficos/datos_de_prueba/proyectos/01_caida_libre.fisgraf.json");
+    let project = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../datos_de_prueba/proyectos/01_caida_libre.fisgraf.json");
     let out = temp("salida");
     let (ok, v) = cli(&["grafico", project.to_str().unwrap(), "--salida", out.to_str().unwrap(), "--formatos", "tex,tikz"], None);
     assert!(ok, "{v}");
@@ -101,12 +69,10 @@ fn grafico_from_project() {
 
 #[test]
 fn templates_are_valid_input() {
-    for cmd in ["errores", "ajustar"] {
-        let (ok, template) = cli(&["plantilla", cmd], None);
-        assert!(ok);
-        let (ok, v) = cli(&[cmd, "-"], Some(&template.to_string()));
-        assert!(ok, "{cmd}: {v}");
-    }
+    let (ok, template) = cli(&["plantilla", "ajustar"], None);
+    assert!(ok);
+    let (ok, v) = cli(&["ajustar", "-"], Some(&template.to_string()));
+    assert!(ok, "{v}");
     let (ok, t) = cli(&["plantilla", "grafico"], None);
     assert!(ok);
     let p: fisgraf::config::ProjectConfig = serde_json::from_value(t).unwrap();
@@ -146,11 +112,10 @@ fn mcp_server_session() {
         serde_json::json!({ "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": { "protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": { "name": "prueba", "version": "1" } } }),
         serde_json::json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }),
         serde_json::json!({ "jsonrpc": "2.0", "id": 2, "method": "tools/list" }),
-        serde_json::json!({ "jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": { "name": "propagar_errores", "arguments": {
-            "nombre": "g", "unidad": "m/s^2", "ecuacion": "4*pi^2*L/T^2", "variables": { "L": [1.0, 0.001], "T": [2.007, 0.005] } } } }),
+        serde_json::json!({ "jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": { "name": "plantilla", "arguments": { "tipo": "ajustar" } } }),
         serde_json::json!({ "jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": { "name": "ajustar_modelo", "arguments": {
             "datos": { "x": [1, 2, 3, 4], "y": [2.0, 4.1, 5.9, 8.1] }, "modelo": "a*x + b", "parametros": { "a": 1, "b": 0 } } } }),
-        serde_json::json!({ "jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": { "name": "propagar_errores", "arguments": { "ecuacion": "a*" } } }),
+        serde_json::json!({ "jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": { "name": "ajustar_modelo", "arguments": { "modelo": "a*" } } }),
         serde_json::json!({ "jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": { "name": "generar_grafico", "arguments": {
             "carpeta": carpeta, "formatos": ["tex"],
             "proyecto_json": { "excel_path": "d.csv", "series": [ { "id": 1, "x_range": "A2:A", "y_range": "B2:B" } ], "export": { "file_stem": "g" } } } } }),
@@ -176,10 +141,10 @@ fn mcp_server_session() {
     assert_eq!(replies[0]["result"]["protocolVersion"], "2025-03-26");
     assert_eq!(replies[0]["result"]["serverInfo"]["name"], "fisgraf");
     let names: Vec<&str> = replies[1]["result"]["tools"].as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap()).collect();
-    assert_eq!(names, ["propagar_errores", "ajustar_modelo", "generar_grafico", "plantilla", "referencia_proyecto"]);
+    assert_eq!(names, ["ajustar_modelo", "generar_grafico", "plantilla", "referencia_proyecto"]);
     let payload = |i: usize| -> Value { serde_json::from_str(replies[i]["result"]["content"][0]["text"].as_str().unwrap()).unwrap() };
     assert_eq!(replies[2]["result"]["isError"], false);
-    assert_eq!(payload(2)["resultado"], "g = 9,80 ± 0,05 m/s^2");
+    assert_eq!(payload(2)["variable"], "t");
     assert!(payload(3)["estadisticos"]["r2"].as_f64().unwrap() > 0.99);
     assert_eq!(replies[4]["result"]["isError"], true);
     assert!(payload(4)["error"].as_str().unwrap().len() > 5);

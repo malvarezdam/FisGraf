@@ -1,5 +1,5 @@
 @echo off
-rem FisGraf y FisErr (c) 2026 Martin Alvarez de Araya. Uso gratuito citando al autor (ver LICENSE).
+rem FisGraf (c) 2026 Martin Alvarez de Araya. Uso gratuito citando al autor (ver LICENSE).
 rem Parte de IA: compila fisgraf-cli (+crt-static, sin dependencias) y arma los paquetes
 rem para Claude, ChatGPT (Codex) y Gemini en dist\ (ver crear_paquetes.ps1).
 setlocal

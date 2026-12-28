@@ -1,14 +1,14 @@
-//! Ventana «Acerca de», común a FisGraf y FisErr: autoría, licencia y cómo citar.
+//! Ventana «Acerca de»: autoría, licencia y cómo citar.
 
 use crate::i18n::t;
 use egui::{RichText, Ui};
 
 pub const AUTHOR: &str = "Martín Álvarez de Araya";
-pub const REPOSITORY: &str = "https://github.com/malvarezdam/FisGraf-FisErr";
+pub const REPOSITORY: &str = "https://github.com/malvarezdam/FisGraf";
 
 /// Referencia lista para copiar en un informe.
 pub fn citation() -> String {
-    tf!("Álvarez de Araya, M. (2026). FisGraf y FisErr (v{}) [Software]. {REPOSITORY}" => "Álvarez de Araya, M. (2026). FisGraf and FisErr (v{}) [Software]. {REPOSITORY}", env!("CARGO_PKG_VERSION"))
+    tf!("Álvarez de Araya, M. (2026). FisGraf (v{}) [Software]. {REPOSITORY}" => "Álvarez de Araya, M. (2026). FisGraf (v{}) [Software]. {REPOSITORY}", env!("CARGO_PKG_VERSION"))
 }
 
 /// Muestra la ventana mientras `open` sea verdadero.

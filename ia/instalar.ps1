@@ -1,8 +1,8 @@
-# FisGraf y FisErr (c) 2026 Martin Alvarez de Araya. Uso gratuito citando al autor (ver LICENSE).
+# FisGraf (c) 2026 Martin Alvarez de Araya. Uso gratuito citando al autor (ver LICENSE).
 #
 # Instala fisgraf-cli para que una IA lo use como herramienta (servidor MCP):
 #
-#   irm https://raw.githubusercontent.com/malvarezdam/FisGraf-FisErr/main/ia/instalar.ps1 | iex
+#   irm https://raw.githubusercontent.com/malvarezdam/FisGraf/main/ia/instalar.ps1 | iex
 #
 # 1. Descarga fisgraf-cli.exe de la ultima Release en %USERPROFILE%\.fisgraf\
 #    (la skill de Claude Code tambien lo busca ahi).
@@ -21,20 +21,20 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$repo  = 'malvarezdam/FisGraf-FisErr'
-$asset = 'IA_fisgraf-cli.exe'
+$repo  = 'malvarezdam/FisGraf'
+$asset = 'fisgraf-cli.exe'
 $dir   = Join-Path $env:USERPROFILE '.fisgraf'
 $exe   = Join-Path $dir 'fisgraf-cli.exe'
 $url   = "https://github.com/$repo/releases/download/$Version/$asset"
 if ($Version -eq 'latest') { $url = "https://github.com/$repo/releases/latest/download/$asset" }
 $utf8  = New-Object System.Text.UTF8Encoding($false)
 
-Write-Host "FisGraf y FisErr - (c) Martin Alvarez de Araya. Uso gratuito citando al autor."
+Write-Host "FisGraf - (c) Martin Alvarez de Araya. Uso gratuito citando al autor."
 Write-Host "Descargando fisgraf-cli.exe ($Version)..."
 New-Item -ItemType Directory -Force $dir | Out-Null
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 Invoke-WebRequest -Uri $url -OutFile $exe -UseBasicParsing
-& $exe plantilla errores | Out-Null
+& $exe plantilla ajustar | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "fisgraf-cli.exe no funciona en este equipo" }
 Write-Host "  Instalado en $exe"
 
@@ -112,4 +112,4 @@ Write-Host "  comando: $exe     argumentos: mcp"
 Write-Host "  { `"mcpServers`": { `"fisgraf`": { `"command`": `"$exeJson`", `"args`": [`"mcp`"] } } }"
 Write-Host ""
 Write-Host "Claude Code: mejor el plugin -> /plugin marketplace add $repo"
-Write-Host "Los graficos necesitan MiKTeX (https://miktex.org) o TeX Live; errores y ajustes no."
+Write-Host "Los graficos necesitan MiKTeX (https://miktex.org) o TeX Live; los ajustes no."

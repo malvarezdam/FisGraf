@@ -4,6 +4,8 @@ Programa de escritorio en **Rust + egui** que lee datos desde Excel, ajusta mode
 teóricos con varios métodos numéricos, calcula las incertidumbres de los parámetros y
 genera gráficos de calidad de publicación con **LaTeX (pgfplots)**.
 
+> **Rutas:** el 2026-12-28 FisGraf y FisErr se separaron en dos repositorios. En este, el contenido de `graficos/` pasó a la raíz. Las entradas del historial anteriores a esa fecha conservan las rutas y los nombres de su momento (`graficos/…`, `errores/…`, `IA_*.zip`).
+
 ---
 
 ## 1. Entorno verificado (27-10-2026)
@@ -434,3 +436,10 @@ Copia el mensaje de la fase en un chat nuevo abierto **en esta carpeta**. `CLAUD
   - La figura del manual en inglés sale de `examples/generar_figura_manual_en.rs`.
   - Las pruebas `tests/idioma.rs` fallan si en inglés aparece un número con coma.
   - Manuales: un título de sección ya no queda solo al pie de la página, y el índice cabe en una (antes ocupaba dos y corría los números en el manual completo).
+- [x] **FisGraf en su propio repositorio** (pedido del usuario, 2026-12-28)
+  - Sale de `malvarezdam/FisGraf-FisErr` y conserva su historial de git. `graficos/` pasó a la raíz; `fisgraf-cli` sigue en `ia/`.
+  - FisErr quedó aparte (`malvarezdam/FisErr`), con su copia de `model/`, la propagación, el redondeo y la calculadora. FisGraf conserva la pestaña Propagación, porque los proyectos `.fisgraf.json` guardan esos cálculos.
+  - `fisgraf-cli` ya no tiene `errores` ni la herramienta MCP `propagar_errores`: están en `fiserr-cli`. La skill `fisgraf` cubre ajustes y gráficos.
+  - Un solo manual por idioma: `manual/Manual_FisGraf.pdf` y `manual/Manual_FisGraf_EN.pdf`.
+  - Descargas con nombres nuevos: `FisGraf-portable.zip`, `FisGraf_Claude.zip`, `FisGraf_ChatGPT-Codex.zip`, `FisGraf_Gemini.zip` y `fisgraf-cli.exe`. El marketplace del plugin se llama `fisgraf`.
+  - La versión sigue siendo 1.0.0.

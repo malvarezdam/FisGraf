@@ -1,13 +1,12 @@
-// FisGraf y FisErr © 2026 Martín Álvarez de Araya. Todos los derechos reservados (ver LICENSE).
+// FisGraf © 2026 Martín Álvarez de Araya. Todos los derechos reservados (ver LICENSE).
 //! `fisgraf-cli`: acceso por línea de comandos a la lógica de FisGraf, pensado
-//! para usarse desde scripts o por Claude como herramienta. Entrada y salida
+//! para usarse desde scripts o por una IA como herramienta. Entrada y salida
 //! en JSON (la entrada puede venir de un archivo o de la entrada estándar con `-`).
 //!
 //! ```text
-//! fisgraf-cli errores  <entrada.json|->   propagación de errores
 //! fisgraf-cli ajustar  <entrada.json|->   ajuste de un modelo a datos
 //! fisgraf-cli grafico  <proyecto.fisgraf.json> [--salida DIR] [--formatos pdf,png,svg,tex,tikz] [--dpi N]
-//! fisgraf-cli plantilla <errores|ajustar|grafico>
+//! fisgraf-cli plantilla <ajustar|grafico>
 //! fisgraf-cli mcp                          servidor MCP por stdio (ver mcp.rs)
 //! ```
 
@@ -22,20 +21,18 @@ use fisgraf::config::*;
 use fisgraf::data::{Workbook, load_series};
 use fisgraf::fit::{FitData, FitOptions, fit};
 use fisgraf::model::Model;
-use fisgraf::propagation::{ALL_METHODS, formula_latex, propagate, sigma_expression, sigma_latex};
-use fisgraf::uncertainty::{SigFigs, estimate, goodness_of_fit, round_gum};
+use fisgraf::uncertainty::{SigFigs, estimate, goodness_of_fit};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
 const AYUDA: &str = "fisgraf-cli: cálculos de FisGraf desde la línea de comandos (JSON de entrada y de salida).
-FisGraf y FisErr © 2026 Martín Álvarez de Araya. Uso gratuito citando al autor (ver LICENSE).
+FisGraf © 2026 Martín Álvarez de Araya. Uso gratuito citando al autor (ver LICENSE).
 
 Uso:
-  fisgraf-cli errores  <entrada.json | ->    Propaga errores: ecuación, variables medidas con σ y constantes.
   fisgraf-cli ajustar  <entrada.json | ->    Ajusta un modelo a datos (en el JSON, un CSV o un Excel).
   fisgraf-cli grafico  <proyecto.fisgraf.json> [--salida DIR] [--formatos pdf,png,svg,tex,tikz] [--dpi N]
                                              Genera el gráfico LaTeX de un proyecto e imprime los resultados.
-  fisgraf-cli plantilla <errores | ajustar | grafico>
+  fisgraf-cli plantilla <ajustar | grafico>
                                              Imprime un JSON de ejemplo para cada comando.
   fisgraf-cli mcp                            Servidor MCP por stdio, para aplicaciones de IA
                                              (Claude Desktop, Claude Code, Cursor, VS Code…).
@@ -63,7 +60,6 @@ fn main() {
 fn run(args: &[String]) -> anyhow::Result<Value> {
     let cmd = args.first().map(String::as_str).unwrap_or("ayuda");
     match cmd {
-        "errores" => errores(&read_input(args.get(1))?),
         "ajustar" => ajustar(&read_input(args.get(1))?, args.get(1).map(Path::new)),
         "grafico" => grafico(&args[1..]),
         "plantilla" => plantilla(args.get(1).map(String::as_str).unwrap_or("")),
@@ -71,7 +67,7 @@ fn run(args: &[String]) -> anyhow::Result<Value> {
             println!("{AYUDA}");
             std::process::exit(0);
         }
-        other => bail!("comando desconocido «{other}». Usa: errores, ajustar, grafico, plantilla, mcp o ayuda"),
+        other => bail!("comando desconocido «{other}». Usa: ajustar, grafico, plantilla, mcp o ayuda"),
     }
 }
 
@@ -90,172 +86,6 @@ fn read_input(arg: Option<&String>) -> anyhow::Result<String> {
 fn num_text(v: f64, comma: bool) -> String {
     let s = format!("{v}");
     if comma { s.replace('.', ",") } else { s }
-}
-
-// ---------------------------------------------------------------- errores
-
-/// Una variable medida: `[valor, sigma]` o un objeto con más detalles.
-#[derive(Deserialize)]
-#[serde(untagged)]
-enum VarIn {
-    Pair(f64, f64),
-    Full {
-        valor: f64,
-        sigma: f64,
-        #[serde(default)]
-        distribucion: Option<String>,
-        #[serde(default)]
-        unidad: Option<String>,
-        #[serde(default)]
-        latex: Option<String>,
-    },
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct CorrIn {
-    a: String,
-    b: String,
-    rho: f64,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct ErroresIn {
-    #[serde(default = "default_name")]
-    nombre: String,
-    #[serde(default)]
-    unidad: String,
-    #[serde(default)]
-    latex: String,
-    ecuacion: String,
-    #[serde(default)]
-    variables: BTreeMap<String, VarIn>,
-    #[serde(default)]
-    constantes: BTreeMap<String, f64>,
-    #[serde(default)]
-    correlaciones: Vec<CorrIn>,
-    #[serde(default)]
-    metodo: Option<String>,
-    #[serde(default)]
-    nivel: Option<f64>,
-    #[serde(default)]
-    muestras: Option<u32>,
-    #[serde(default = "yes")]
-    coma_decimal: bool,
-}
-
-fn default_name() -> String {
-    "f".into()
-}
-
-fn yes() -> bool {
-    true
-}
-
-fn propagation_method(s: &str) -> anyhow::Result<PropagationMethod> {
-    Ok(match s {
-        "lineal" => PropagationMethod::Linear,
-        "segundo_orden" => PropagationMethod::SecondOrder,
-        "monte_carlo" => PropagationMethod::MonteCarlo,
-        "kragten" => PropagationMethod::Kragten,
-        "cota_maxima" => PropagationMethod::MaxBound,
-        other => bail!("método «{other}» desconocido: lineal, segundo_orden, monte_carlo, kragten o cota_maxima"),
-    })
-}
-
-fn propagation_method_name(m: PropagationMethod) -> &'static str {
-    match m {
-        PropagationMethod::Linear => "lineal",
-        PropagationMethod::SecondOrder => "segundo_orden",
-        PropagationMethod::MonteCarlo => "monte_carlo",
-        PropagationMethod::Kragten => "kragten",
-        PropagationMethod::MaxBound => "cota_maxima",
-    }
-}
-
-fn errores(input: &str) -> anyhow::Result<Value> {
-    let inp: ErroresIn = serde_json::from_str(input).context("JSON de entrada inválido para «errores»")?;
-    let mut variables = Vec::new();
-    for (name, v) in &inp.variables {
-        let var = match v {
-            VarIn::Pair(valor, sigma) => PropagationVariable { name: name.clone(), value: *valor, sigma: *sigma, ..Default::default() },
-            VarIn::Full { valor, sigma, distribucion, unidad, latex } => PropagationVariable {
-                name: name.clone(),
-                value: *valor,
-                sigma: *sigma,
-                distribution: match distribucion.as_deref() {
-                    None | Some("normal") => InputDistribution::Normal,
-                    Some("uniforme") => InputDistribution::Uniform,
-                    Some("triangular") => InputDistribution::Triangular,
-                    Some(o) => bail!("distribución «{o}» desconocida: normal, uniforme o triangular"),
-                },
-                unit: unidad.clone().unwrap_or_default(),
-                latex: latex.clone().unwrap_or_default(),
-                ..Default::default()
-            },
-        };
-        variables.push(var);
-    }
-    for (name, value) in &inp.constantes {
-        variables.push(PropagationVariable { name: name.clone(), value: *value, constant: true, ..Default::default() });
-    }
-    let mut cfg = PropagationConfig {
-        name: inp.nombre.clone(),
-        unit: inp.unidad.clone(),
-        latex: inp.latex.clone(),
-        expression: inp.ecuacion.clone(),
-        variables,
-        correlations: inp.correlaciones.iter().map(|c| Correlation { a: c.a.clone(), b: c.b.clone(), rho: c.rho }).collect(),
-        ..Default::default()
-    };
-    if let Some(m) = &inp.metodo {
-        cfg.method = propagation_method(m)?;
-    }
-    if let Some(n) = inp.nivel {
-        cfg.confidence_level = n;
-    }
-    if let Some(s) = inp.muestras {
-        cfg.samples = s;
-    }
-    let report = propagate(&cfg)?;
-    let comma = inp.coma_decimal;
-    let r = report.get(cfg.method);
-    let rounded = round_gum(r.value, r.sigma, SigFigs::Auto, None);
-    let methods: Vec<Value> = ALL_METHODS
-        .iter()
-        .map(|m| {
-            let x = report.get(*m);
-            json!({ "metodo": propagation_method_name(*m), "valor": x.value, "sigma": x.sigma, "intervalo": [x.interval.0, x.interval.1] })
-        })
-        .collect();
-    let budget: Vec<Value> = report
-        .budget
-        .iter()
-        .map(|b| json!({ "variable": b.name, "valor": b.value, "sigma": b.sigma, "sensibilidad": b.sensitivity, "aporte_pct": b.percent }))
-        .collect();
-    let derivs: BTreeMap<&str, String> = report.derivatives.iter().map(|(n, d)| (n.as_str(), d.to_string())).collect();
-    Ok(json!({
-        "magnitud": cfg.name,
-        "unidad": cfg.unit,
-        "metodo": propagation_method_name(cfg.method),
-        "valor": r.value,
-        "sigma": r.sigma,
-        "error_relativo_pct": if r.value != 0.0 { 100.0 * r.sigma / r.value.abs() } else { f64::NAN },
-        "resultado": format!("{} = {} {}", cfg.name, rounded.plain(comma), cfg.unit).trim_end(),
-        "resultado_latex": fisgraf::gui::result_latex(&cfg, &report, comma),
-        "nivel_confianza": cfg.confidence_level,
-        "factor_cobertura": report.coverage_factor,
-        "intervalo": [r.interval.0, r.interval.1],
-        "funcion": cfg.expression,
-        "funcion_error": sigma_expression(&cfg, &report).to_string(),
-        "funcion_error_latex": sigma_latex(&cfg, &report, comma),
-        "formula_latex": formula_latex(&cfg, &report, comma),
-        "derivadas": derivs,
-        "metodos": methods,
-        "presupuesto": budget,
-        "avisos": report.warnings,
-    }))
 }
 
 // ---------------------------------------------------------------- ajustar
@@ -323,6 +153,10 @@ struct AjustarIn {
     usar_pesos: bool,
     #[serde(default = "yes")]
     coma_decimal: bool,
+}
+
+fn yes() -> bool {
+    true
 }
 
 fn default_var() -> String {
@@ -574,20 +408,6 @@ fn grafico(args: &[String]) -> anyhow::Result<Value> {
 
 fn plantilla(cmd: &str) -> anyhow::Result<Value> {
     Ok(match cmd {
-        "errores" => json!({
-            "nombre": "g",
-            "unidad": "m/s^2",
-            "ecuacion": "4*pi^2*L/T^2",
-            "variables": {
-                "L": { "valor": 1.000, "sigma": 0.0003, "distribucion": "uniforme", "unidad": "m" },
-                "T": [2.007, 0.005]
-            },
-            "constantes": {},
-            "correlaciones": [],
-            "metodo": "lineal",
-            "nivel": 0.95,
-            "coma_decimal": true
-        }),
         "ajustar" => json!({
             "datos": { "x": [0.1, 0.2, 0.3, 0.4, 0.5], "y": [0.05, 0.20, 0.44, 0.79, 1.22], "sy": [0.01, 0.01, 0.01, 0.01, 0.01] },
             "modelo": "0.5*g*t^2",
@@ -617,6 +437,6 @@ fn plantilla(cmd: &str) -> anyhow::Result<Value> {
             "figure": { "results_box": { "show": true, "position": "NorthWest" } },
             "export": { "file_stem": "grafico", "pdf": true, "png": true }
         }),
-        other => bail!("plantilla «{other}» desconocida: errores, ajustar o grafico"),
+        other => bail!("plantilla «{other}» desconocida: ajustar o grafico"),
     })
 }

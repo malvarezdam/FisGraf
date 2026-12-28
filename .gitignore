@@ -1,20 +1,13 @@
 /target
-/graficos/examples/salida
-/graficos/FisGraf.exe
-/errores/FisErr.exe
+/portable
+/dist
+/FisGraf.exe
+/examples/salida
 /manual/manual.pdf
+/manual/manual_en.pdf
 /manual/*.aux
 /manual/*.log
 /manual/*.fls
 /manual/*.fdb_latexmk
 /manual/*.toc
 /manual/*.out
-/portable
-/manual/manual_fiserr.pdf
-/manual/manual_portable.pdf
-/manual/manual_en.pdf
-/manual/manual_en_*.pdf
-/dist
-
-# Copias antiguas de la skill de Agensi (no van en GitHub)
-Skill Graficos y Errores/

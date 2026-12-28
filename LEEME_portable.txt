@@ -1,11 +1,11 @@
 FisGraf: versión portable
 =========================
 
-FisGraf y FisErr © 2026 Martín Álvarez de Araya. Todos los derechos reservados.
+FisGraf © 2026 Martín Álvarez de Araya. Todos los derechos reservados.
 Uso gratuito, citando siempre al autor; prohibido venderlo o presentarlo
 como propio (ver LICENSE).
-Cita: Álvarez de Araya, M. (2026). FisGraf y FisErr (v1.0).
-      https://github.com/malvarezdam/FisGraf-FisErr
+Cita: Álvarez de Araya, M. (2026). FisGraf (v1.0).
+      https://github.com/malvarezdam/FisGraf
 
 Esta carpeta se puede copiar tal cual a un pendrive o a cualquier
 computador con Windows 10 u 11. No hay que instalar nada: basta con

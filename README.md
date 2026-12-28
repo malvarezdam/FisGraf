@@ -1,50 +1,43 @@
-# FisGraf y FisErr
+# FisGraf
 
 **© 2026 Martín Álvarez de Araya.** Todos los derechos reservados. El uso es **gratuito** y siempre se debe **citar al autor**. Está prohibido venderlo, presentarlo como propio, copiar o modificar su código y usarlo para entrenar IA. Ver [LICENSE](LICENSE).
 
-Análisis de datos de física con calidad de publicación: **gráficos con ajustes y barras de error en LaTeX**, y **propagación de errores** según la GUM. La lógica numérica está escrita en Rust y validada con los datos certificados del NIST.
+<p align="center"><img src="assets/logo.png" width="110" alt="Logo de FisGraf"></p>
 
-| Parte | Carpeta | Para qué |
-|---|---|---|
-| ![FisGraf](graficos/assets/logo.png) **FisGraf** | [`graficos/`](graficos/README.md) | Convierte mediciones de un Excel o CSV en un gráfico final: ajusta modelos, calcula el error de cada parámetro y exporta en LaTeX. |
-| ![FisErr](errores/assets/logo.png) **FisErr** | [`errores/`](errores/README.md) | Calculadora de errores: de una ecuación y sus mediciones obtienes el valor final con su error y la función del error. |
-| 🤖 **IA** | [`ia/`](ia/README.md) | Las mismas funciones como herramienta para **Claude**, **ChatGPT** (Codex) y **Gemini** (Gemini CLI). |
+Convierte las mediciones de un Excel o CSV en un **gráfico con calidad de publicación**: ajusta modelos teóricos, calcula el error de cada parámetro y exporta en **LaTeX (pgfplots)**, PDF, PNG o SVG. La lógica numérica está escrita en Rust y validada con los datos certificados del NIST.
 
-<p align="center"><img src="graficos/datos_de_prueba/graficos/01_caida_libre.png" width="560" alt="Ejemplo de gráfico de FisGraf: caída libre con ajuste y barras de error"></p>
+<p align="center"><img src="datos_de_prueba/graficos/01_caida_libre.png" width="560" alt="Ejemplo de gráfico de FisGraf: caída libre con ajuste y barras de error"></p>
 
-**Contenido:** [Descargas](#descargas) · [FisGraf](#fisgraf-gráficos-y-ajustes) · [FisErr](#fiserr-calculadora-de-errores) · [Cómo escribir ecuaciones](#cómo-escribir-ecuaciones) · [Cómo leer los resultados](#cómo-leer-los-resultados) · [Usarlo con una IA](#usarlo-con-una-ia) · [Cómo pedirle las cosas a la IA](#cómo-pedirle-las-cosas-a-la-ia) · [Problemas frecuentes](#problemas-frecuentes) · [Cómo citar](#cómo-citar) · [Compilar](#compilar-desde-el-código)
+Incluye una herramienta para que **Claude**, **ChatGPT** (Codex) y **Gemini** (Gemini CLI) hagan los mismos ajustes y gráficos. Si solo necesitas propagar errores, existe **[FisErr](https://github.com/malvarezdam/FisErr)**, un programa aparte.
 
-> **English:** FisGraf (physics plots with fits, error bars and LaTeX output) and FisErr (error propagation calculator) are available in English: open the **Idioma / Language** menu and choose **English**. Free to use, always citing the author ([LICENSE](LICENSE)). In English, numbers use a decimal point. Manuals: [FisGraf and FisErr](graficos/Manual_FisGraf_EN.pdf), [FisErr only](errores/Manual_FisErr_EN.pdf), [complete, with the AI part](manual/Manual_completo_EN.pdf).
+**Contenido:** [Descargas](#descargas) · [Gráficos y ajustes](#gráficos-y-ajustes) · [Cómo escribir ecuaciones](#cómo-escribir-ecuaciones) · [Cómo leer los resultados](#cómo-leer-los-resultados) · [Usarlo con una IA](#usarlo-con-una-ia) · [Cómo pedirle las cosas a la IA](#cómo-pedirle-las-cosas-a-la-ia) · [Problemas frecuentes](#problemas-frecuentes) · [Cómo citar](#cómo-citar) · [Compilar](#compilar-desde-el-código)
+
+> **English:** FisGraf turns lab data from Excel or CSV into publication-quality LaTeX plots with fits, error bars and parameter uncertainties. Open the **Idioma / Language** menu and choose **English**. Free to use, always citing the author ([LICENSE](LICENSE)). In English, numbers use a decimal point. Manual: [FisGraf manual (PDF)](manual/Manual_FisGraf_EN.pdf).
 
 ## Descargas
 
-Todo está en la **[versión 1.0 (Releases)](https://github.com/malvarezdam/FisGraf-FisErr/releases/latest)**. Son programas para Windows 10 u 11 que no necesitan instalación: descomprimes y haces doble clic.
+Todo está en la **[última versión (Releases)](https://github.com/malvarezdam/FisGraf/releases/latest)**. Es un programa para Windows 10 u 11 que no necesita instalación: descomprimes y haces doble clic.
 
-| Parte | Archivo | Qué es |
-|---|---|---|
-| **Gráficos** | **[Graficos_FisGraf-portable.zip](https://github.com/malvarezdam/FisGraf-FisErr/releases/latest/download/Graficos_FisGraf-portable.zip)** | FisGraf con su manual, proyectos de ejemplo y 8 experimentos de prueba. |
-| **Errores** | **[Errores_FisErr-portable.zip](https://github.com/malvarezdam/FisGraf-FisErr/releases/latest/download/Errores_FisErr-portable.zip)** | FisErr con su manual. |
-| **IA** | **[IA_Claude.zip](https://github.com/malvarezdam/FisGraf-FisErr/releases/latest/download/IA_Claude.zip)** | Skill para Claude Code con la herramienta incluida. |
-| | **[IA_ChatGPT-Codex.zip](https://github.com/malvarezdam/FisGraf-FisErr/releases/latest/download/IA_ChatGPT-Codex.zip)** | Herramienta y configuración para Codex (ChatGPT). |
-| | **[IA_Gemini.zip](https://github.com/malvarezdam/FisGraf-FisErr/releases/latest/download/IA_Gemini.zip)** | Extensión para Gemini CLI con la herramienta incluida. |
-| | **[IA_fisgraf-cli.exe](https://github.com/malvarezdam/FisGraf-FisErr/releases/latest/download/IA_fisgraf-cli.exe)** | La herramienta sola (línea de comandos y servidor MCP), para cualquier otra app. |
+| Archivo | Qué es |
+|---|---|
+| **[FisGraf-portable.zip](https://github.com/malvarezdam/FisGraf/releases/latest/download/FisGraf-portable.zip)** | FisGraf con su manual, proyectos de ejemplo y 8 experimentos de prueba. |
+| **[FisGraf_Claude.zip](https://github.com/malvarezdam/FisGraf/releases/latest/download/FisGraf_Claude.zip)** | Skill `fisgraf` para Claude Code con la herramienta incluida. |
+| **[FisGraf_ChatGPT-Codex.zip](https://github.com/malvarezdam/FisGraf/releases/latest/download/FisGraf_ChatGPT-Codex.zip)** | Herramienta y configuración para Codex (ChatGPT). |
+| **[FisGraf_Gemini.zip](https://github.com/malvarezdam/FisGraf/releases/latest/download/FisGraf_Gemini.zip)** | Extensión para Gemini CLI con la herramienta incluida. |
+| **[fisgraf-cli.exe](https://github.com/malvarezdam/FisGraf/releases/latest/download/fisgraf-cli.exe)** | La herramienta sola (línea de comandos y servidor MCP), para cualquier otra app. |
 
-- FisGraf necesita [MiKTeX](https://miktex.org) (o TeX Live) solo para la vista LaTeX y para exportar los gráficos. FisErr no lo necesita.
+- Necesita [MiKTeX](https://miktex.org) (o TeX Live) solo para la vista LaTeX y para exportar los gráficos.
 - Si Windows muestra «Windows protegió su PC», pulsa *Más información → Ejecutar de todas formas* (los `.exe` no están firmados).
 
-**Idioma:** FisGraf y FisErr están en **español e inglés**. Se elige en el menú **Idioma / Language**, cambia al instante y se recuerda para la próxima vez. En inglés, los números llevan siempre punto decimal; en español, coma o punto, a elección.
+**Idioma:** la interfaz está en **español e inglés**. Se elige en el menú **Idioma / Language**, cambia al instante y se recuerda para la próxima vez. En inglés, los números llevan siempre punto decimal; en español, coma o punto, a elección.
 
-**Manuales:** este README es un resumen; cada opción está explicada en los manuales. Los PDF están también en inglés (`_EN`).
-- [Manual_FisGraf.pdf](graficos/Manual_FisGraf.pdf) ([inglés](graficos/Manual_FisGraf_EN.pdf)): FisGraf y FisErr.
-- [Manual_FisErr.pdf](errores/Manual_FisErr.pdf) ([inglés](errores/Manual_FisErr_EN.pdf)): solo FisErr.
-- [Manual_completo.pdf](manual/Manual_completo.pdf) ([inglés](manual/Manual_completo_EN.pdf)): incluye la parte de IA.
-- [MANUAL.md](manual/MANUAL.md): para leer en GitHub.
+**Manual:** este README es un resumen; cada opción está explicada en [Manual_FisGraf.pdf](manual/Manual_FisGraf.pdf) ([inglés](manual/Manual_FisGraf_EN.pdf)). Para leer en GitHub: [MANUAL.md](manual/MANUAL.md).
 
-## FisGraf: gráficos y ajustes
+## Gráficos y ajustes
 
 | | | |
 |---|---|---|
-| <img src="graficos/datos_de_prueba/graficos/03_carga_condensador.png" alt="Carga de un condensador"> | <img src="graficos/datos_de_prueba/graficos/06_resonancia_rlc.png" alt="Resonancia RLC con eje logarítmico"> | <img src="graficos/datos_de_prueba/graficos/08_ley_de_boyle.png" alt="Ley de Boyle con panel de residuos"> |
+| <img src="datos_de_prueba/graficos/03_carga_condensador.png" alt="Carga de un condensador"> | <img src="datos_de_prueba/graficos/06_resonancia_rlc.png" alt="Resonancia RLC con eje logarítmico"> | <img src="datos_de_prueba/graficos/08_ley_de_boyle.png" alt="Ley de Boyle con panel de residuos"> |
 | Carga de un condensador | Resonancia RLC, con eje logarítmico | Ley de Boyle, con residuos |
 
 ### Primer gráfico en 6 pasos
@@ -69,7 +62,7 @@ Guarda con **Ctrl+S**: el proyecto queda en un `.fisgraf.json`, que recuerda la 
 | **Ejes** | Títulos, límites, escala lineal o logarítmica, marcas, decimales, notación científica y coma decimal. |
 | **Estilo** | Tamaño y proporción, fuente, motor LaTeX, cuadrícula, leyenda, cuadro de resultados, panel de residuos y preámbulo propio. |
 | **Exportar** | PDF, PNG (300 ppp por defecto), SVG, `.tex` completo o fragmento `tikzpicture` para `\input{}` en tu informe. |
-| **Propagación** | La misma calculadora de FisErr, guardada en el proyecto. Sirve, por ejemplo, para obtener una magnitud a partir de la pendiente de un ajuste. |
+| **Propagación** | Calculadora de errores según la GUM, guardada en el proyecto. Sirve, por ejemplo, para obtener una magnitud a partir de la pendiente de un ajuste. |
 
 Hay dos vistas: la **rápida** es instantánea y aproximada, y la **LaTeX** muestra el gráfico final. El panel **Resultados** entrega cada parámetro con su error, χ², χ²_red, p-valor, R², AIC/BIC y correlaciones, con botones para copiar la tabla en LaTeX.
 
@@ -102,41 +95,14 @@ Hay dos vistas: la **rápida** es instantánea y aproximada, y la **LaTeX** mues
 | Jackknife | Quieres ver cuánto depende el resultado de cada punto. |
 | Perfil de χ² | El modelo es muy no lineal: da errores asimétricos −σ/+σ. |
 
-## FisErr: calculadora de errores
+### Ejemplos incluidos
 
-Escribes la ecuación, indicas qué nombres son mediciones con error y cuáles son constantes, y obtienes el resultado. No necesita LaTeX.
-
-1. **Magnitud:** nombre (`g`), símbolo LaTeX opcional y unidad (`m/s^2`).
-2. **Ecuación:** por ejemplo, `4*pi^2*L/T^2`. Pulsa **Detectar variables**.
-3. **Tabla:** para cada nombre, elige *Variable medida* o *Constante* y escribe su valor y σ. La distribución (normal, uniforme o triangular) solo la usa Monte Carlo.
-4. **Correlaciones** (opcional): solo si dos mediciones no son independientes, por ejemplo si comparten instrumento.
-5. **Método y nivel de confianza** (95 % por defecto).
-
-**Ejemplo:** con L = 1,000 ± 0,001 m y T = 2,007 ± 0,005 s, el resultado es **g = 9,80 ± 0,05 m/s²**, con un error relativo de 0,51 %. T aporta cerca del 96 % de la varianza: para mejorar la medición, conviene medir mejor el periodo.
-
-| FisErr entrega | Para qué sirve |
-|---|---|
-| **Resultado** redondeado según la GUM | Valor listo para el informe, con error relativo e incertidumbre expandida. |
-| **Función del error** σ_f | La fórmula simbólica, no solo el número. |
-| **Comparación de métodos** | Si los métodos difieren mucho, f no es lineal en el rango de tus errores: confía en Monte Carlo. |
-| **Presupuesto de incertidumbre** | Cuánto aporta cada medición al error final. |
-| **Histograma de Monte Carlo** | La distribución simulada, con su intervalo. |
-| **Derivadas parciales** | ∂f/∂xᵢ de cada variable. |
-| **Botones para copiar** | Resultado en LaTeX, entorno `align*` con la propagación, σ_f sola o texto simple. |
-
-| Método de propagación | Úsalo cuando… |
-|---|---|
-| **Lineal** (derivadas parciales) | Casi siempre: σ_f = √(Σ (∂f/∂xᵢ)² σᵢ²). |
-| Segundo orden | f es muy curva o los errores relativos son grandes. |
-| Monte Carlo | Quieres el resultado más fiable sin suponer linealidad. |
-| Kragten | Quieres el equivalente numérico del lineal (EURACHEM). |
-| Cota máxima | Te piden el «error máximo»; es una cota, no una σ. |
-
-Los cálculos se guardan en un `.fiserr.json`, que puede contener varios. El menú **Ejemplos** trae péndulo, densidad de un cilindro, resistencias en paralelo, energía cinética, ley de Snell y constante de un resorte.
+- **Archivo → Abrir ejemplo:** `imanes` (réplica de un gráfico de informe con dos curvas de referencia), `pendulo` (errores en x e y, banda de confianza y propagación de g), `hooke` (Excel con coma decimal y error por resolución) y `decaimiento` (eje logarítmico y errores asimétricos por perfil de χ²).
+- **Archivo → Abrir datos de prueba:** 8 experimentos simulados, explicados en [datos_de_prueba/README.md](datos_de_prueba/README.md).
 
 ## Cómo escribir ecuaciones
 
-La sintaxis es la misma en FisGraf, FisErr y la IA.
+La sintaxis es la misma en la aplicación y en la IA.
 
 | Elemento | Cómo se escribe |
 |---|---|
@@ -166,12 +132,12 @@ Todo texto del gráfico se escribe en **LaTeX**: lo que no va entre `$…$` es t
 
 ## Usarlo con una IA
 
-La IA llama a `fisgraf-cli` en vez de calcular por su cuenta, así que obtiene los mismos números que las aplicaciones y los gráficos con el mismo estilo LaTeX. Todo se ejecuta en tu computador. Detalles en [ia/README.md](ia/README.md).
+La IA llama a `fisgraf-cli` en vez de calcular por su cuenta, así que obtiene los mismos números que la aplicación y los gráficos con el mismo estilo LaTeX. Todo se ejecuta en tu computador. Detalles en [ia/README.md](ia/README.md).
 
 **Instalador para Claude Desktop, Codex y Gemini CLI**, en PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/malvarezdam/FisGraf-FisErr/main/ia/instalar.ps1 | iex
+irm https://raw.githubusercontent.com/malvarezdam/FisGraf/main/ia/instalar.ps1 | iex
 ```
 
 Registra la herramienta en las apps que encuentre, guarda antes una copia `.bak` de cada configuración, y luego debes reiniciar la app.
@@ -179,26 +145,27 @@ Registra la herramienta en las apps que encuentre, guarda antes una copia `.bak`
 **Plugin para Claude Code**, escribiendo en Claude Code:
 
 ```text
-/plugin marketplace add malvarezdam/FisGraf-FisErr
-/plugin install fisgraf@fisgraf-fiserr
+/plugin marketplace add malvarezdam/FisGraf
+/plugin install fisgraf@fisgraf
 ```
 
 | Dónde | Cómo |
 |---|---|
-| **Un solo proyecto de Claude Code** | Descomprime `IA_Claude.zip` en la raíz del proyecto. |
+| **Un solo proyecto de Claude Code** | Descomprime `FisGraf_Claude.zip` en la raíz del proyecto. |
 | **ChatGPT** | Con **Codex**: ver [ia/chatgpt](ia/chatgpt/LEEME.md). |
 | **Gemini** | Con **Gemini CLI**: ver [ia/gemini](ia/gemini/LEEME.md). |
-| **Antigravity, Cursor, VS Code y otras** | Servidor MCP: `IA_fisgraf-cli.exe` con el argumento `mcp`. También puedes pedirle al agente que lea y siga [`SKILL.md`](ia/claude/skills/fisgraf/SKILL.md). |
+| **Antigravity, Cursor, VS Code y otras** | Servidor MCP: `fisgraf-cli.exe` con el argumento `mcp`. También puedes pedirle al agente que lea y siga [`SKILL.md`](ia/claude/skills/fisgraf/SKILL.md). |
 
 > Se necesita un agente que pueda ejecutar programas en tu computador con Windows. Los chats web (claude.ai, ChatGPT, Gemini) no pueden, aunque tengas una suscripción de pago. Por eso se usan Claude Code, Codex y Gemini CLI.
 
 | La IA puede | Herramienta MCP | Comando |
 |---|---|---|
-| Propagar errores | `propagar_errores` | `fisgraf-cli errores entrada.json` |
 | Ajustar un modelo | `ajustar_modelo` | `fisgraf-cli ajustar entrada.json` |
 | Generar un gráfico (necesita LaTeX) | `generar_grafico` | `fisgraf-cli grafico proyecto.fisgraf.json` |
-| Ver un JSON de ejemplo | `plantilla` | `fisgraf-cli plantilla errores` (o `ajustar`, `grafico`) |
+| Ver un JSON de ejemplo | `plantilla` | `fisgraf-cli plantilla ajustar` (o `grafico`) |
 | Consultar el formato de un proyecto | `referencia_proyecto` | [`referencia.md`](ia/claude/skills/fisgraf/referencia.md) |
+
+Para que la IA propague errores de una magnitud calculada, usa [FisErr](https://github.com/malvarezdam/FisErr), que tiene su propia skill.
 
 ## Cómo pedirle las cosas a la IA
 
@@ -211,11 +178,9 @@ Normalmente la IA reconoce sola estas tareas. Si no lo hace, agrega **«usa FisG
 | Detalle | Cómo decirlo | Si lo omites |
 |---|---|---|
 | **Qué significa cada ±** | «σ estándar», «resolución de 1 mm» o «U expandida con k = 2». | La herramienta trabaja con la incertidumbre **estándar**. Si un ± es otra cosa y no lo aclaras, el error final queda mal. |
-| **Mediciones y constantes** | «L y T son medidas; g₀ = 9,81 es exacta». | Una constante tratada como medición, o al revés, cambia el error final. |
 | **Dónde están los datos** | Ruta del archivo, hoja, columnas y primera fila: «hoja Mediciones, x en A, y en B, σy en C, desde la fila 2». | La IA tiene que suponer qué columna es cuál. |
 | **Unidades** | Las de cada magnitud y las que quieres en el resultado. | Pueden mezclarse, por ejemplo cm con m. |
 | **Ecuación exacta** | La fórmula, sin ambigüedad: «ln es natural, θ en grados». | Recuerda que `log` es natural y que los ángulos van en radianes. |
-| **Correlaciones** | «L₁ y L₂ se midieron con la misma regla, ρ = 0,8». | Se suponen independientes. |
 | **Decimales** | «Con punto decimal», si lo prefieres. | Se usa coma decimal. |
 
 ### Detalles importantes para ajustes
@@ -237,17 +202,6 @@ Normalmente la IA reconoce sola estas tareas. Si no lo hace, agrega **«usa FisG
 - **Para retocarlo a mano:** pide que guarde el `.fisgraf.json` y ábrelo con FisGraf.
 
 ### Ejemplos de prompts
-
-**Propagación de errores:**
-
-```text
-Usa FisGraf para calcular la densidad ρ = m/(pi*(d/2)^2*h).
-- m = 45,32 ± 0,02 g (σ estándar de la balanza)
-- d = 2,00 cm, con un pie de metro de resolución 0,005 cm
-- h = 5,10 cm, con el mismo instrumento
-Son mediciones independientes. Entrega ρ en g/cm^3, dime qué medición domina
-el error y compara los cinco métodos. Dame también la fórmula en LaTeX.
-```
 
 **Ajuste desde un Excel:**
 
@@ -288,27 +242,23 @@ Comprueba en la imagen que el cuadro no tape los datos, y deja también el
 | «la celda Hoja1!B7 contiene «abc», que no es un número» | El rango incluye un encabezado o texto: empieza una fila más abajo. |
 | El ajuste no converge | Acerca los valores iniciales, prueba Nelder–Mead + LM o pon límites a los parámetros. |
 | La leyenda o el cuadro tapan los datos | Cambia su posición en *Estilo*. |
-| «Parámetros en la ecuación: …» | Pulsa **Actualizar parámetros**, o **Detectar variables** en FisErr. |
+| «Parámetros en la ecuación: …» | Pulsa **Actualizar parámetros** (o **Detectar variables** en la pestaña Propagación). |
 | El Excel cambió y no se ve | **Datos → Recargar**. |
 
 ## Cómo citar
 
-Si usas FisGraf o FisErr en un informe, artículo, tesis o presentación, cítalo así:
+Si usas FisGraf en un informe, artículo, tesis o presentación, cítalo así:
 
-> Álvarez de Araya, M. (2026). *FisGraf y FisErr* (v1.0) [Software]. https://github.com/malvarezdam/FisGraf-FisErr
+> Álvarez de Araya, M. (2026). *FisGraf* (v1.0) [Software]. https://github.com/malvarezdam/FisGraf
 
-Las apps tienen el botón **Ayuda → Acerca de → Copiar cita**.
+La app tiene el botón **Ayuda → Acerca de → Copiar cita**.
 
 ## Compilar desde el código
 
-Requisitos: [Rust](https://rustup.rs), y [MiKTeX](https://miktex.org) o TeX Live para los gráficos.
+Requisitos: [Rust](https://rustup.rs) 1.85 o más nuevo, y [MiKTeX](https://miktex.org) o TeX Live para los gráficos (`lualatex`, y `pdftoppm` y `pdftocairo` para PNG y SVG). Paquetes LaTeX: `pgfplots`, `siunitx`, `amsmath` y, según la fuente elegida, `newtx`, `newpx`, `libertine`, `XCharter` o `FiraSans`. MiKTeX instala los que falten.
 
 ```bash
-cargo run --release -p fisgraf
-```
-
-```bash
-cargo run --release -p fiserr
+cargo run --release
 ```
 
 ```bash
@@ -319,17 +269,24 @@ cargo build --release -p fisgraf-cli
 cargo test --workspace
 ```
 
+La prueba de las 7 fuentes con los dos motores LaTeX tarda unos 2 minutos y se pide aparte:
+
+```bash
+cargo test --test render -- --ignored
+```
+
 | Script (doble clic) | Qué hace |
 |---|---|
-| `graficos\crear_portable.bat` | `dist\Graficos_FisGraf-portable.zip`. |
-| `errores\crear_portable.bat` | `dist\Errores_FisErr-portable.zip`. |
-| `ia\crear_paquetes.bat` | `dist\IA_*.zip` e `IA_fisgraf-cli.exe`. |
-| `crear_distribucion.bat` | Todo lo anterior, con los manuales: los archivos de una Release. |
-| `manual\compilar.bat` | Los manuales en PDF. |
+| `crear_ejecutable.bat` | `FisGraf.exe` en esta carpeta. |
+| `crear_portable.bat` | `dist\FisGraf-portable.zip`. |
+| `ia\crear_paquetes.bat` | Los zips de IA y `fisgraf-cli.exe` en `dist\`. |
+| `manual\compilar.bat` | El manual en PDF, en español e inglés. |
+| `crear_distribucion.bat` | Todo lo anterior: los archivos de una Release. |
 
 | Carpeta | Contenido |
 |---|---|
-| `graficos/` | FisGraf y la biblioteca con toda la lógica numérica ([arquitectura e historial](graficos/PLAN.md)). |
-| `errores/` | FisErr; usa la lógica de `graficos/`. |
-| `ia/` | `fisgraf-cli` (comandos JSON y servidor MCP) y las integraciones para Claude, ChatGPT y Gemini. |
-| `manual/` | Fuente LaTeX de los manuales y el manual en Markdown. |
+| `src/` | La aplicación y la biblioteca con toda la lógica: `data` (Excel y CSV), `model` (ecuaciones), `fit` (ajustes), `uncertainty`, `propagation`, `pipeline.rs`, `render` (pgfplots) y `gui`. |
+| `tests/`, `examples/`, `datos_de_prueba/` | Pruebas (con la validación NIST), proyectos de ejemplo y experimentos simulados. |
+| `ia/` | `fisgraf-cli` (comandos JSON y servidor MCP), la skill de Claude y las integraciones para ChatGPT y Gemini. |
+| `manual/` | Fuente LaTeX del manual, sus PDF y el manual en Markdown. |
+| `PLAN.md` | Arquitectura, decisiones e historial. |

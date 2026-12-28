@@ -1,21 +1,21 @@
 # Parte de IA: FisGraf como herramienta para Claude, ChatGPT y Gemini
 
-FisGraf y FisErr © 2026 Martín Álvarez de Araya. El uso es gratuito y siempre se debe citar al autor ([LICENSE](../LICENSE)).
+FisGraf © 2026 Martín Álvarez de Araya. El uso es gratuito y siempre se debe citar al autor ([LICENSE](../LICENSE)).
 
-Una IA puede usar FisGraf para **calcular errores**, **ajustar modelos** y **crear gráficos**. Obtiene los mismos números que las aplicaciones, redondeados según la GUM, y los gráficos con el mismo estilo LaTeX. Todo pasa por **`fisgraf-cli`**, que funciona de dos maneras:
+Una IA puede usar FisGraf para **ajustar modelos** y **crear gráficos**. Obtiene los mismos números que la aplicación, redondeados según la GUM, y los gráficos con el mismo estilo LaTeX. Todo pasa por **`fisgraf-cli`**, que funciona de dos maneras:
 
 - como línea de comandos con JSON;
 - como servidor [MCP](https://modelcontextprotocol.io) (`fisgraf-cli mcp`), el estándar con que las apps de IA se conectan a herramientas.
 
 | IA | Dónde funciona | Cómo se conecta | Carpeta | Descarga |
 |---|---|---|---|---|
-| **Claude** | Claude Code (terminal o pestaña *Code*) | Plugin con la skill `fisgraf` | [`claude/`](claude/) | `IA_Claude.zip` |
+| **Claude** | Claude Code (terminal o pestaña *Code*) | Plugin con la skill `fisgraf` | [`claude/`](claude/) | `FisGraf_Claude.zip` |
 | | Claude Desktop (chat) | Servidor MCP | — | instalador |
-| **ChatGPT** | Codex (terminal, VS Code o app de Codex), con tu cuenta de ChatGPT | Servidor MCP | [`chatgpt/`](chatgpt/LEEME.md) | `IA_ChatGPT-Codex.zip` |
-| **Gemini** | Gemini CLI | Extensión con servidor MCP | [`gemini/`](gemini/LEEME.md) | `IA_Gemini.zip` |
-| Otras (Cursor, VS Code…) | Cualquier app compatible con MCP | Servidor MCP | — | `IA_fisgraf-cli.exe` |
+| **ChatGPT** | Codex (terminal, VS Code o app de Codex), con tu cuenta de ChatGPT | Servidor MCP | [`chatgpt/`](chatgpt/LEEME.md) | `FisGraf_ChatGPT-Codex.zip` |
+| **Gemini** | Gemini CLI | Extensión con servidor MCP | [`gemini/`](gemini/LEEME.md) | `FisGraf_Gemini.zip` |
+| Otras (Cursor, VS Code…) | Cualquier app compatible con MCP | Servidor MCP | — | `fisgraf-cli.exe` |
 
-Las descargas están en la [última versión publicada](https://github.com/malvarezdam/FisGraf-FisErr/releases/latest).
+Las descargas están en la [última versión publicada](https://github.com/malvarezdam/FisGraf/releases/latest).
 
 > Los chats web de ChatGPT y de Gemini no pueden ejecutar programas en tu computador. Por eso se usan Codex y Gemini CLI, que sí pueden y vienen con las mismas cuentas.
 
@@ -24,7 +24,7 @@ Las descargas están en la [última versión publicada](https://github.com/malva
 En PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/malvarezdam/FisGraf-FisErr/main/ia/instalar.ps1 | iex
+irm https://raw.githubusercontent.com/malvarezdam/FisGraf/main/ia/instalar.ps1 | iex
 ```
 
 [`instalar.ps1`](instalar.ps1) hace lo siguiente:
@@ -36,11 +36,11 @@ irm https://raw.githubusercontent.com/malvarezdam/FisGraf-FisErr/main/ia/instala
 ## Claude Code: plugin
 
 ```text
-/plugin marketplace add malvarezdam/FisGraf-FisErr
-/plugin install fisgraf@fisgraf-fiserr
+/plugin marketplace add malvarezdam/FisGraf
+/plugin install fisgraf@fisgraf
 ```
 
-La primera vez que Claude use la skill, descargará `fisgraf-cli.exe`. Si prefieres no instalar el plugin, descomprime `IA_Claude.zip` en la raíz de un proyecto: queda `.claude\skills\fisgraf\` con el `.exe` incluido.
+La primera vez que Claude use la skill, descargará `fisgraf-cli.exe`. Si prefieres no instalar el plugin, descomprime `FisGraf_Claude.zip` en la raíz de un proyecto: queda `.claude\skills\fisgraf\` con el `.exe` incluido.
 
 ## Contenido
 

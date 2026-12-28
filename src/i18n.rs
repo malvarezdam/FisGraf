@@ -40,14 +40,14 @@ impl Lang {
 }
 
 static CURRENT: AtomicU8 = AtomicU8::new(Lang::Es as u8);
-/// Solo las aplicaciones recuerdan el idioma (no las pruebas ni `fisgraf-cli`).
+/// Solo la aplicación recuerda el idioma (no las pruebas ni `fisgraf-cli`).
 static REMEMBER: AtomicBool = AtomicBool::new(false);
 
 pub fn lang() -> Lang {
     if CURRENT.load(Ordering::Relaxed) == Lang::En as u8 { Lang::En } else { Lang::Es }
 }
 
-/// Cambia el idioma y, en las aplicaciones, lo guarda para la próxima vez.
+/// Cambia el idioma y, en la aplicación, lo guarda para la próxima vez.
 pub fn set_lang(l: Lang) {
     CURRENT.store(l as u8, Ordering::Relaxed);
     if REMEMBER.load(Ordering::Relaxed)
@@ -61,7 +61,7 @@ pub fn set_lang(l: Lang) {
     }
 }
 
-/// Recupera el idioma guardado. FisGraf y FisErr comparten la preferencia.
+/// Recupera el idioma guardado.
 pub fn load_saved() {
     if let Some(l) = settings_file().and_then(|p| std::fs::read_to_string(p).ok()).and_then(|s| Lang::from_code(&s)) {
         CURRENT.store(l as u8, Ordering::Relaxed);

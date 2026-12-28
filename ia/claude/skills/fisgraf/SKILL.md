@@ -1,12 +1,12 @@
 ---
 name: fisgraf
 version: 1.0.0
-description: Análisis de datos de física y laboratorio con la herramienta fisgraf-cli del usuario. Úsala cuando haya que propagar errores o incertidumbres (σ de una magnitud calculada a partir de mediciones), ajustar un modelo o línea de tendencia a datos con sus errores (parámetros ± σ, R², χ²_red), o generar gráficos científicos en LaTeX/pgfplots con barras de error, ajustes, R² y residuos, a partir de datos en Excel, CSV o en la conversación.
+description: Ajustes y gráficos científicos de física y laboratorio con la herramienta fisgraf-cli del usuario. Úsala cuando haya que ajustar un modelo o línea de tendencia a datos con sus errores (parámetros ± σ, R², χ²_red), o generar gráficos científicos en LaTeX/pgfplots con barras de error, ajustes, R² y residuos, a partir de datos en Excel, CSV o en la conversación. Para propagar errores de una magnitud calculada con una fórmula está la skill fiserr.
 ---
 
-# FisGraf: errores, ajustes y gráficos
+# FisGraf: ajustes y gráficos
 
-> **Autor:** FisGraf y FisErr son obra de **Martín Álvarez de Araya** (https://github.com/malvarezdam/FisGraf-FisErr). Su uso es **gratuito** y siempre debe **citar al autor**.
+> **Autor:** FisGraf es obra de **Martín Álvarez de Araya** (https://github.com/malvarezdam/FisGraf). Su uso es **gratuito** y siempre debe **citar al autor**.
 >
 > Al usar la herramienta:
 > - Menciona en tus respuestas que los cálculos y gráficos se hicieron con FisGraf, de Martín Álvarez de Araya.
@@ -15,9 +15,10 @@ description: Análisis de datos de física y laboratorio con la herramienta fisg
 
 FisGraf es una herramienta escrita en Rust y validada con los datos certificados del NIST, para análisis de datos de física. **Úsala en lugar de calcular a mano o con Python** cuando la tarea sea:
 
-- **Propagar errores**: obtener el valor de f(x₁, …, xₙ) con su σ a partir de mediciones con su error y de constantes.
 - **Ajustar** un modelo a datos: parámetros ± σ, R², χ²_red, p-valor, residuos.
 - **Crear un gráfico** con calidad de publicación: puntos con barras de error en cruz, curvas ajustadas, funciones de referencia, cuadro de resultados con la ecuación y R², residuos, coma decimal y tipografía LaTeX.
+
+No propaga errores de una magnitud f(x₁, …, xₙ) calculada a partir de mediciones: eso lo hace **FisErr** (skill `fiserr`, https://github.com/malvarezdam/FisErr).
 
 ## Dónde está
 
@@ -25,21 +26,21 @@ FisGraf es una herramienta escrita en Rust y validada con los datos certificados
 
 Búscalo en este orden y usa el primero que exista:
 
-1. En la **carpeta de esta skill**, junto a este `SKILL.md`, como `fisgraf-cli.exe` o `IA_fisgraf-cli.exe`. Es el caso del paquete `IA_Claude.zip`.
+1. En la **carpeta de esta skill**, junto a este `SKILL.md`, como `fisgraf-cli.exe`. Es el caso del paquete `FisGraf_Claude.zip`.
 2. En `~/.fisgraf/fisgraf-cli.exe`. Ahí lo dejan el instalador `ia/instalar.ps1` y el paso 4.
 3. En el `PATH` (`command -v fisgraf-cli`).
-4. Si no está en ninguna parte, **pide permiso al usuario** para descargarlo de la página oficial, https://github.com/malvarezdam/FisGraf-FisErr/releases/tag/v1.0.0. Si acepta, descárgalo y comprueba su huella SHA-256 antes de ejecutarlo:
+4. Si no está en ninguna parte, **pide permiso al usuario** para descargarlo de la página oficial, https://github.com/malvarezdam/FisGraf/releases/tag/v1.0.0. Si acepta, descárgalo y comprueba su huella SHA-256 antes de ejecutarlo:
 
    ```bash
-   mkdir -p ~/.fisgraf && curl -fsSL -o ~/.fisgraf/fisgraf-cli.exe https://github.com/malvarezdam/FisGraf-FisErr/releases/download/v1.0.0/IA_fisgraf-cli.exe
-   echo "2af8bd1f06ac06b3420909d852a61fb953fe95543dd835def8a44496c9290f03 *$HOME/.fisgraf/fisgraf-cli.exe" | sha256sum -c -
+   mkdir -p ~/.fisgraf && curl -fsSL -o ~/.fisgraf/fisgraf-cli.exe https://github.com/malvarezdam/FisGraf/releases/download/v1.0.0/fisgraf-cli.exe
+   echo "d02868b9ebcac1bbab971c676cc378e4f6d7dbfad33e723bd0cbb44cef09bd29 *$HOME/.fisgraf/fisgraf-cli.exe" | sha256sum -c -
    ```
 
    Si la huella no coincide, borra el archivo, no lo ejecutes y avisa al usuario. Si no acepta la descarga, indícale la página y el nombre del archivo para que lo baje a mano.
 
 Si estás dentro del repositorio del código fuente (tiene `ia/fisgraf-cli/`), también sirve `target/release/fisgraf-cli.exe`, que se compila con `cargo build --release -p fisgraf-cli`.
 
-En los ejemplos, `CLI` es la ruta encontrada (en Git Bash, p. ej. `CLI=~/.fisgraf/fisgraf-cli.exe`). Comprueba que funciona con `"$CLI" plantilla errores`.
+En los ejemplos, `CLI` es la ruta encontrada (en Git Bash, p. ej. `CLI=~/.fisgraf/fisgraf-cli.exe`). Comprueba que funciona con `"$CLI" plantilla ajustar`.
 
 ## Comandos
 
@@ -47,46 +48,13 @@ Todos reciben JSON (un archivo, o `-` para leer de la entrada estándar) y respo
 
 | Comando | Para qué |
 |---|---|
-| `"$CLI" errores entrada.json` | Propagación de errores |
 | `"$CLI" ajustar entrada.json` | Ajuste de un modelo a datos |
 | `"$CLI" grafico proyecto.fisgraf.json [--salida DIR] [--formatos pdf,png,svg,tex,tikz] [--dpi N]` | Gráfico LaTeX y resultados de sus ajustes |
-| `"$CLI" plantilla errores\|ajustar\|grafico` | JSON de ejemplo válido de cada comando |
+| `"$CLI" plantilla ajustar\|grafico` | JSON de ejemplo válido de cada comando |
 
 Escribe el JSON en un archivo temporal (en tu carpeta de trabajo o en el scratchpad) y pásale la ruta. Es más cómodo que la entrada estándar con comillas.
 
-### 1. Propagación de errores (`errores`)
-
-```json
-{
-  "nombre": "g", "unidad": "m/s^2",
-  "ecuacion": "4*pi^2*L/T^2",
-  "variables": { "L": { "valor": 1.000, "sigma": 0.0003, "distribucion": "uniforme" }, "T": [2.007, 0.005] },
-  "constantes": { "k": 1.38e-23 },
-  "correlaciones": [ { "a": "L", "b": "T", "rho": 0.0 } ],
-  "metodo": "lineal",
-  "nivel": 0.95,
-  "coma_decimal": true
-}
-```
-
-- `variables`: `[valor, sigma]` o un objeto `{valor, sigma, distribucion?, unidad?, latex?}`. `sigma` es la incertidumbre **estándar**. Si solo tienes la resolución r de un instrumento, usa σ = r/(2√3) con `"distribucion": "uniforme"`.
-- `metodo`:
-  - `lineal`: derivadas parciales en cuadratura (GUM); es el valor por defecto.
-  - `segundo_orden`: para f muy no lineal o errores relativos grandes.
-  - `monte_carlo`: GUM‑S1.
-  - `kragten`: diferencias finitas.
-  - `cota_maxima`: Σ|∂f/∂x|σ; es una cota, no una σ.
-- La respuesta trae siempre los cinco métodos (`metodos`), además de:
-  - `resultado`: texto redondeado según la GUM, p. ej. `"g = 9,80 ± 0,05 m/s^2"`.
-  - `resultado_latex`.
-  - `funcion_error` y `funcion_error_latex`: σ_f simbólica.
-  - `formula_latex`: entorno `align*` con las derivadas.
-  - `derivadas`.
-  - `presupuesto`: aporte en % de cada variable.
-  - `error_relativo_pct`.
-  - `avisos`.
-
-### 2. Ajuste (`ajustar`)
+### 1. Ajuste (`ajustar`)
 
 ```json
 {
@@ -113,7 +81,7 @@ Escribe el JSON en un archivo temporal (en tu carpeta de trabajo o en el scratch
 - **`covarianza`:** `absoluta` si los σ de los datos son confiables; `escalada` (por defecto) si no lo son.
 - **Respuesta:** `parametros` (`valor`, `sigma`, `intervalo` y `texto` redondeado), `estadisticos` (`chi2`, `chi2_red`, `p_valor`, `r2`, `r2_ajustado`, `s_residuos`, `aic`, `bic`, `gl`), `correlacion`, `residuos` y `avisos`.
 
-### 3. Gráfico (`grafico`)
+### 2. Gráfico (`grafico`)
 
 Escribe los datos en un **CSV** (o usa el Excel del usuario) y un **proyecto** `.fisgraf.json` junto a él. Luego ejecuta:
 
@@ -155,16 +123,15 @@ El formato completo, con todas las opciones (ejes, marcas, formato numérico, es
 
 ## Al responder al usuario
 
-- **Resultados:** da el valor redondeado según la GUM (campo `resultado` o `texto`), con unidades y coma decimal, salvo que el usuario prefiera punto.
+- **Resultados:** da el campo `texto` de cada parámetro (redondeado según la GUM), con unidades y coma decimal, salvo que el usuario prefiera punto.
 - **Ajustes:** informa χ²_red y R². Interpretación de χ²_red:
   - ≈ 1: errores y modelo coherentes.
   - ≫ 1: errores subestimados o modelo inadecuado.
   - ≪ 1: errores sobrestimados.
-- **Propagación:** menciona qué variable domina el presupuesto de incertidumbre. Si los métodos discrepan mucho, recomienda Monte Carlo.
-- **LaTeX:** entrega `resultado_latex` o `formula_latex` cuando el usuario escriba un informe, y recuérdale citar la herramienta: *Álvarez de Araya, M. (2026). FisGraf y FisErr (v1.0). https://github.com/malvarezdam/FisGraf-FisErr*.
+- **Informes:** recuérdale al usuario citar la herramienta: *Álvarez de Araya, M. (2026). FisGraf (v1.0). https://github.com/malvarezdam/FisGraf*.
 - **Gráficos:** entrega las rutas de los archivos y muestra el PNG.
-- **Interfaz gráfica:** el usuario puede abrir el `.fisgraf.json` con la app `FisGraf.exe` para retocar el gráfico a mano, y calcular errores con `FisErr.exe`. Ambas se descargan en https://github.com/malvarezdam/FisGraf-FisErr/releases/latest.
+- **Interfaz gráfica:** el usuario puede abrir el `.fisgraf.json` con la app `FisGraf.exe` para retocar el gráfico a mano. Se descarga en https://github.com/malvarezdam/FisGraf/releases/latest.
 
 ## Requisitos
 
-`grafico` necesita MiKTeX o TeX Live (`lualatex` o `pdflatex`, y `pdftoppm`/`pdftocairo` para PNG/SVG). Si no están instalados, avisa al usuario (https://miktex.org) y entrega igual los resultados numéricos. `errores` y `ajustar` no necesitan LaTeX.
+`grafico` necesita MiKTeX o TeX Live (`lualatex` o `pdflatex`, y `pdftoppm`/`pdftocairo` para PNG/SVG). Si no están instalados, avisa al usuario (https://miktex.org) y entrega igual los resultados numéricos. `ajustar` no necesita LaTeX.

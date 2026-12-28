@@ -1,14 +1,6 @@
-% Manual de uso en inglés: traducción de manual.tex. Si cambias uno, cambia el otro.
-% Compilar con: manual/compilar.bat. Con \SoloFisErr sale el manual de FisErr
-% (manual_en_fiserr.tex) y con \Portable, el de la carpeta portable (manual_en_portable.tex).
+% Manual de uso de FisGraf en inglés: traducción de manual.tex. Si cambias uno, cambia el otro.
+% Compilar con: manual/compilar.bat.
 \documentclass[11pt,a4paper]{article}
-\newif\iffiserr
-\ifdefined\SoloFisErr \fiserrtrue \fi
-% Si se define \Portable, sale el manual de la carpeta portable: sin fisgraf-cli
-% ni Claude, y con las rutas de esa carpeta (manual_portable.tex).
-\newif\ifportable
-\ifdefined\Portable \portabletrue \fi
-
 \usepackage{fontspec}
 \usepackage[english]{babel}
 \usepackage{amsmath,amssymb}
@@ -55,21 +47,9 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\iffiserr
-  \fancyhead[L]{\small\color{texto2}User manual · FisErr}
-\else\ifportable
-  \fancyhead[L]{\small\color{texto2}User manual · FisGraf and FisErr}
-\else
-  \fancyhead[L]{\small\color{texto2}User manual · FisGraf, FisErr and fisgraf-cli}
-\fi\fi
-% Filas de tabla que solo van en el manual completo (un \if no puede cruzar un &).
-\ifportable
-  \newcommand{\filacli}{}
-  \newcommand{\filarust}{}
-\else
-  \newcommand{\filacli}{\textbf{fisgraf-cli} & The same functions from the command line and as an MCP server for AI.\\}
-  \newcommand{\filarust}{\textbf{Rust} & Only to compile the programs (create or update the \code{.exe} files).\\}
-\fi
+
+\fancyhead[L]{\small\color{texto2}User manual · FisGraf}
+
 \fancyhead[R]{\small\color{texto2}\leftmark}
 \fancyfoot[C]{\small\thepage}
 \fancyfoot[R]{\scriptsize\color{texto2}© 2026 Martín Álvarez de Araya}
@@ -98,50 +78,24 @@
 \begin{document}
 
 % ------------------------------------------------------------------ Cover
-\iffiserr
+
 \begin{titlepage}
   \centering
   \vspace*{2.5cm}
-  \includegraphics[width=3.8cm]{../errores/assets/logo.png}\par
+  \includegraphics[width=3.8cm]{../assets/logo.png}\par
   \vspace{1.5cm}
   {\Huge\bfseries\color{azul} User manual\par}
   \vspace{0.4cm}
-  {\Large FisErr\par}
+  {\Large FisGraf\par}
   \vspace{0.3cm}
   {\color{naranja}\rule{0.55\linewidth}{1.5pt}\par}
   \vspace{0.6cm}
-  {\large Error propagation calculator:\\ the final value with its error and the error function\par}
+  {\large Physics data plots and model fitting\\ with uncertainties and LaTeX quality\par}
   \vspace{1.2cm}
   {\large\bfseries Martín Álvarez de Araya\par}
   \vfill
   {\small\color{texto2}© 2026 Martín Álvarez de Araya. All rights reserved.\\ Free to use, citing the author (section~\ref{sec:licencia}).\par}
 \end{titlepage}
-\else
-\begin{titlepage}
-  \centering
-  \vspace*{2.5cm}
-  \includegraphics[width=3.4cm]{../graficos/assets/logo.png}\hspace{1.2cm}%
-  \includegraphics[width=3.4cm]{../errores/assets/logo.png}\par
-  \vspace{1.5cm}
-  {\Huge\bfseries\color{azul} User manual\par}
-  \vspace{0.4cm}
-  {\Large FisGraf · FisErr\ifportable\else{} · fisgraf-cli\fi\par}
-  \vspace{0.3cm}
-  {\color{naranja}\rule{0.55\linewidth}{1.5pt}\par}
-  \vspace{0.6cm}
-  {\large Physics data plots, model fitting\\ and error propagation with LaTeX quality\par}
-  \vspace{1.2cm}
-  {\large\bfseries Martín Álvarez de Araya\par}
-  \vfill
-  \begin{tabular}{@{}l@{\quad}p{9cm}@{}}
-    \textbf{\color{azul}FisGraf} & Plots from Excel or CSV with fits, errors, $R^2$ and residuals.\\[3pt]
-    \textbf{\color{verde}FisErr} & Error calculator: final value with its error and the error function.\\[3pt]
-    \filacli
-  \end{tabular}\par
-  \vspace{1.2cm}
-  {\small\color{texto2}© 2026 Martín Álvarez de Araya. All rights reserved.\\ Free to use, citing the author (section~\ref{sec:licencia}).\par}
-\end{titlepage}
-\fi
 
 {\setlength{\parskip}{0pt}\tableofcontents}
 \newpage
@@ -149,54 +103,23 @@
 % ------------------------------------------------------------------ 1
 \section{Before you start}
 
-\iffiserr
-\subsection{Opening the program}
-
-Double-click \code{FisErr.exe}. It needs no installation and no other program: the \code{.exe} can be copied to any folder, USB drive or computer with Windows 10 or 11. To create a shortcut: right-click the \code{.exe} $\rightarrow$ \menu{Send to} $\rightarrow$ \menu{Desktop}.
-
-\subsection{Switching to English}
-
-The first time, the program opens in Spanish. Open the \menu{Idioma / Language} menu and choose \textbf{English}. The choice is remembered. In English, numbers use a decimal point (\code{9.80}); in Spanish, a decimal comma (\code{9,80}) by default.
-
-\subsection{Conventions}
-
-\begin{itemize}
-  \item $\sigma$ is the \emph{standard uncertainty}: the “error” of a measurement, expressed as one standard deviation.
-  \item Equations are written in \textbf{computable syntax}: \code{4*pi\^{}2*L/T\^{}2} (see section~\ref{sec:ecuaciones}).
-\end{itemize}
-\else
-
 \subsection{Requirements}
 
 \begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
 \textbf{Program} & \textbf{Needed for}\\\midrule
-\textbf{MiKTeX} (or TeX Live) & The LaTeX view and exporting plots in FisGraf\ifportable\else, and the \code{grafico} command of \code{fisgraf-cli}\fi. FisErr does not need it.\\
-\filarust\bottomrule
+\textbf{MiKTeX} (or TeX Live) & The LaTeX view and exporting plots in FisGraf, and the \code{grafico} command of \code{fisgraf-cli}.\\
+\textbf{Rust} & Only to compile the program (create or update the \code{.exe}).\\\bottomrule
 \end{tabularx}
 
-\subsection{Opening the programs}
+\subsection{Opening the program}
 
-\ifportable
-\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
-\textbf{Program} & \textbf{Double-click}\\\midrule
-FisGraf & \code{FisGraf\bs FisGraf.exe}\\
-FisErr & \code{FisErr\bs FisErr.exe}\\\bottomrule
-\end{tabularx}
+Double-click \code{FisGraf.exe}. It needs no installation: unzip \code{FisGraf-portable.zip} (downloads page) in any folder, USB drive or computer with Windows 10 or 11. Keep the \code{examples} and \code{datos\_de\_prueba} folders next to \code{FisGraf.exe} so that the example menus work. To create a shortcut: right-click the \code{.exe} $\rightarrow$ \menu{Send to} $\rightarrow$ \menu{Desktop}.
 
-There is nothing to install: the folder can be copied to a USB drive or to any computer with Windows 10 or 11. Keep the \code{examples} and \code{datos\_de\_prueba} folders next to \code{FisGraf.exe} so that the example menus work. To create a shortcut: right-click the \code{.exe} $\rightarrow$ \menu{Send to} $\rightarrow$ \menu{Desktop}.
-\else
-\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule
-\textbf{Program} & \textbf{Double-click} & \textbf{If the \code{.exe} does not exist}\\\midrule
-FisGraf & \code{graficos\bs FisGraf.exe} & double-click \code{graficos\bs crear\_ejecutable.bat}\\
-FisErr & \code{errores\bs FisErr.exe} & double-click \code{errores\bs crear\_ejecutable.bat}\\\bottomrule
-\end{tabularx}
-
-To take them to another computer, get the portable versions from the downloads page (or create them with \code{graficos\bs crear\_portable.bat} and \code{errores\bs crear\_portable.bat}): their \code{.exe} files need no installation. To create a shortcut: right-click the \code{.exe} $\rightarrow$ \menu{Send to} $\rightarrow$ \menu{Desktop}.
-\fi
+From the source code, \code{crear\_ejecutable.bat} compiles the program and leaves \code{FisGraf.exe} in the project folder.
 
 \subsection{Switching to English}
 
-The first time, the programs open in Spanish. Open the \menu{Idioma / Language} menu and choose \textbf{English}. The change is immediate, it is remembered, and it applies to both FisGraf and FisErr.
+The first time, the program opens in Spanish. Open the \menu{Idioma / Language} menu and choose \textbf{English}. The change is immediate and it is remembered.
 
 \begin{itemize}
   \item The interface, the messages and the text that FisGraf writes in the plot (for example, the residuals axis) are translated. What you typed yourself is not.
@@ -211,9 +134,7 @@ The first time, the programs open in Spanish. Open the \menu{Idioma / Language} 
   \item All text that appears in the plots is written in \textbf{LaTeX}: \code{\$T\_0\$}, \code{[\bs unit\{m/s\^{}2\}]}. Anything outside \code{\$…\$} is normal text.
   \item Equations are written in \textbf{computable syntax}: \code{2*pi*sqrt(L/g)} (see section~\ref{sec:ecuaciones}).
 \end{itemize}
-\fi
 
-\iffiserr\else
 % ------------------------------------------------------------------ 2
 \section{FisGraf}
 
@@ -436,41 +357,7 @@ tikzpicture snippet & Only the plot, for \code{\bs input\{\}} in your report. Th
 
 \subsection{Propagation tab}
 
-It is the same error calculator as FisErr (section~\ref{sec:fiserr}), but saved inside the project. It is useful, for example, to calculate $h$ from the slope of a fit.
-
-\subsection{Results panel}
-
-For each fit and series it shows:
-\begin{itemize}
-  \item the method used, the iterations and whether weights were used;
-  \item a table with each parameter: \textbf{value $\pm\,\sigma$} (rounded according to the GUM), $\sigma$ (or $-\sigma\,/\,{+}\sigma$ in the $\chi^2$ profile) and the confidence interval;
-  \item the statistics: $\chi^2$, degrees of freedom $\nu$, $\chi^2_{\text{red}}$, p-value, $R^2$, $s$ and AIC/BIC;
-  \item the correlation between parameters, in orange if $|\rho| > 0.95$;
-  \item the \boton{Copy LaTeX table} and \boton{Copy text} buttons.
-\end{itemize}
-
-\subsection{Examples and test data}
-
-\begin{itemize}
-  \item \menu{File $\rightarrow$ Open example}: magnets, pendulum, Hooke and radioactive decay.
-  \item \menu{File $\rightarrow$ Open test data}: 8 simulated experiments, each with different options (free fall, Ohm's law, RC charging, damped oscillator, Newton's cooling, RLC resonance, photoelectric effect and Boyle's law). Each Excel file has a \textbf{Notas} sheet (notes, in Spanish) with the true values, for comparison.
-\end{itemize}
-\fi
-
-% ------------------------------------------------------------------ 3
-\section{FisErr}\label{sec:fiserr}
-
-FisErr calculates the \textbf{error of a quantity} from measurements. You type the theoretical equation, say which names are measured variables (with their error) and which are constants, and get the \textbf{final value with its error} and the \textbf{error function}.
-
-\subsection{The window}
-
-\begin{itemize}
-  \item \textbf{Left:} the list of calculations (\boton{+ New}, \boton{Duplicate}, \boton{Delete}).
-  \item \textbf{Right:} the calculator, with the data at the top and the result below.
-  \item \textbf{Bottom:} messages (file saved, errors).
-\end{itemize}
-
-\subsection{Step by step}
+It calculates the \textbf{error of a quantity} from measurements, without a plot, and saves it inside the project. It is useful, for example, to obtain $h$ from the slope of a fit.
 
 \begin{enumerate}
   \item \textbf{Quantity:} the name of the result (\code{g}), its LaTeX symbol (optional) and its unit (\code{m/s\^{}2}).
@@ -495,8 +382,7 @@ FisErr calculates the \textbf{error of a quantity} from measurements. You type t
 If you only know the resolution $r$ of an instrument (e.g.\ a ruler with 1\,mm marks), use $\sigma = r/(2\sqrt{3}) \approx 0.29$\,mm with a uniform distribution.
 \end{consejo}
 
-\subsection{The result}
-
+\bloque{The result}
 \begin{opciones}
 Result (in green) & $g = 9.80 \pm 0.05\ \si{m/s^2}$, rounded according to the GUM.\\
 Relative error · $U$ & $0.50$\,\% · expanded uncertainty $U = k\sigma$ (with $k = 1.96$ at 95\,\%). In Monte Carlo, the coverage interval.\\
@@ -515,23 +401,32 @@ Copy $\sigma_f$ in LaTeX & Only the error function.\\
 Copy text & \code{g = 9.80 ± 0.05 m/s\^{}2}\\
 \end{opciones}
 
-\subsection{Menus and files}
+\begin{nota}
+If you only need to propagate errors, there is \textbf{FisErr}, a separate calculator: \url{https://github.com/malvarezdam/FisErr}.
+\end{nota}
 
-\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
-\textbf{Menu} & \textbf{Options}\\\midrule
-File & New (Ctrl+N), Open… (Ctrl+O), Save (Ctrl+S), Exit.\\
-Examples & Pendulum, density of a cylinder, resistors in parallel, kinetic energy, Snell's law and spring constant.\\
-Idioma / Language & Español or English. It is remembered, and it also applies to FisGraf.\\
-Help & About FisErr…\\\bottomrule
-\end{tabularx}
+\subsection{Results panel}
 
-Calculations are saved as \code{.fiserr.json}, which can hold several. If there are unsaved changes, the title shows $\bullet$.
+For each fit and series it shows:
+\begin{itemize}
+  \item the method used, the iterations and whether weights were used;
+  \item a table with each parameter: \textbf{value $\pm\,\sigma$} (rounded according to the GUM), $\sigma$ (or $-\sigma\,/\,{+}\sigma$ in the $\chi^2$ profile) and the confidence interval;
+  \item the statistics: $\chi^2$, degrees of freedom $\nu$, $\chi^2_{\text{red}}$, p-value, $R^2$, $s$ and AIC/BIC;
+  \item the correlation between parameters, in orange if $|\rho| > 0.95$;
+  \item the \boton{Copy LaTeX table} and \boton{Copy text} buttons.
+\end{itemize}
 
-\iffiserr\else\ifportable\else
-% ------------------------------------------------------------------ 4
+\subsection{Examples and test data}
+
+\begin{itemize}
+  \item \menu{File $\rightarrow$ Open example}: magnets, pendulum, Hooke and radioactive decay.
+  \item \menu{File $\rightarrow$ Open test data}: 8 simulated experiments, each with different options (free fall, Ohm's law, RC charging, damped oscillator, Newton's cooling, RLC resonance, photoelectric effect and Boyle's law). Each Excel file has a \textbf{Notas} sheet (notes, in Spanish) with the true values, for comparison.
+\end{itemize}
+
+% ------------------------------------------------------------------ 3
 \section{fisgraf-cli}
 
-Command-line program with the same functions, meant for scripts and for an AI to use as a tool. It takes and returns \textbf{JSON}. \code{IA\_fisgraf-cli.exe} is on the downloads page of the repository. It can also be compiled with \code{cargo build --release -p fisgraf-cli} (the result is in \code{target\bs release}). With \code{fisgraf-cli mcp} it works as an MCP server (section~\ref{sec:ia}).
+Command-line program with the same fits and plots, meant for scripts and for an AI to use as a tool. It takes and returns \textbf{JSON}. \code{fisgraf-cli.exe} is on the downloads page of the repository. It can also be compiled with \code{cargo build --release -p fisgraf-cli} (the result is in \code{target\bs release}). With \code{fisgraf-cli mcp} it works as an MCP server (section~\ref{sec:ia}).
 
 \begin{nota}[In Spanish]
 The commands, JSON keys and messages of \code{fisgraf-cli} are always in Spanish, and its results use a decimal comma unless you set \code{"coma\_decimal": false}.
@@ -539,39 +434,13 @@ The commands, JSON keys and messages of \code{fisgraf-cli} are always in Spanish
 
 \begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
 \textbf{Command} & \textbf{What it does}\\\midrule
-\code{fisgraf-cli errores input.json} & Error propagation.\\
 \code{fisgraf-cli ajustar input.json} & Fits a model to data.\\
 \code{fisgraf-cli grafico project.fisgraf.json} & Produces the plot and reports the fits.\\
-\code{fisgraf-cli plantilla errores} & Example JSON (also \code{ajustar}, \code{grafico}).\\
+\code{fisgraf-cli plantilla ajustar} & Example JSON (also \code{grafico}).\\
 \code{fisgraf-cli ayuda} & Short help.\\\bottomrule
 \end{tabularx}
 
 Instead of a file you can pass \code{-} to read from standard input. If something fails, the answer is \code{\{"error": "…"\}}.
-
-\subsection{Propagation: \texttt{errores}}
-
-\begin{lstlisting}
-{
-  "nombre": "g", "unidad": "m/s^2",
-  "ecuacion": "4*pi^2*L/T^2",
-  "variables": { "L": { "valor": 1.0, "sigma": 0.0003, "distribucion": "uniforme" },
-                 "T": [2.007, 0.005] },
-  "constantes": {},
-  "metodo": "lineal",
-  "coma_decimal": false
-}
-\end{lstlisting}
-
-\begin{opciones}
-\code{nombre} · \code{unidad} · \code{ecuacion} & Name, unit and equation of the result.\\
-\code{variables} & \code{[value, sigma]} or \code{\{valor, sigma, distribucion, unidad, latex\}}.\\
-\code{constantes} & Constants: \code{\{"name": value\}}.\\
-\code{correlaciones} & Correlations: \code{[\{"a": "x", "b": "y", "rho": 0.3\}]}.\\
-\code{metodo} & \code{lineal} (linear), \code{segundo\_orden} (second order), \code{monte\_carlo}, \code{kragten} or \code{cota\_maxima} (maximum bound).\\
-\code{nivel} · \code{muestras} · \code{coma\_decimal} & Confidence level, Monte Carlo samples, decimal comma or point.\\
-\end{opciones}
-
-\textbf{Answer:} \code{resultado} (e.g.\ \code{"g = 9.80 ± 0.05 m/s\^{}2"}), \code{resultado\_latex}, \code{valor}, \code{sigma}, \code{error\_relativo\_pct}, \code{intervalo}, \code{funcion\_error} and \code{funcion\_error\_latex} (symbolic $\sigma_f$), \code{formula\_latex}, \code{derivadas}, \code{metodos} (all five), \code{presupuesto} (budget) and \code{avisos} (warnings).
 
 \subsection{Fit: \texttt{ajustar}}
 
@@ -607,18 +476,18 @@ fisgraf-cli grafico project.fisgraf.json --formatos pdf,png --salida plots --dpi
 
 The project is the same \code{.fisgraf.json} that FisGraf saves: you can create it in the application and render it from the terminal. \code{fisgraf-cli plantilla grafico} gives a minimal project, and the full format is described in \code{ia/claude/skills/fisgraf/referencia.md} (in Spanish).
 
-% ------------------------------------------------------------------ 5
+% ------------------------------------------------------------------ 4
 \section{Using it with an AI}\label{sec:ia}
 
 An AI can use \code{fisgraf-cli} as a tool: it gets the same numbers as the applications, and plots with the same LaTeX style.
 
 \begin{opciones}
-Claude Code (terminal or \emph{Code} tab) & Plugin: \code{/plugin marketplace add malvarezdam/FisGraf-FisErr} and then \code{/plugin install fisgraf@fisgraf-fiserr}. The first time, it downloads \code{fisgraf-cli.exe} to \code{\%USERPROFILE\%\bs .fisgraf}.\\
-A single Claude Code project & Unzip \code{IA\_Claude.zip} (downloads page) in the root of the project: this creates \code{.claude\bs skills\bs fisgraf} with the \code{.exe} included.\\
-ChatGPT & With \textbf{Codex}, the OpenAI agent included in ChatGPT Plus, Pro, Business and Edu. Use the installer, or \code{IA\_ChatGPT-Codex.zip}, which has \code{config.toml} for \code{\%USERPROFILE\%\bs .codex} and the instructions \code{AGENTS.md}.\\
-Gemini & With \textbf{Gemini CLI}. Use the installer, or unzip \code{IA\_Gemini.zip} and install the \code{fisgraf} folder with \code{gemini extensions install}.\\
+Claude Code (terminal or \emph{Code} tab) & Plugin: \code{/plugin marketplace add malvarezdam/FisGraf} and then \code{/plugin install fisgraf@fisgraf}. The first time, it downloads \code{fisgraf-cli.exe} to \code{\%USERPROFILE\%\bs .fisgraf}.\\
+A single Claude Code project & Unzip \code{FisGraf\_Claude.zip} (downloads page) in the root of the project: this creates \code{.claude\bs skills\bs fisgraf} with the \code{.exe} included.\\
+ChatGPT & With \textbf{Codex}, the OpenAI agent included in ChatGPT Plus, Pro, Business and Edu. Use the installer, or \code{FisGraf\_ChatGPT-Codex.zip}, which has \code{config.toml} for \code{\%USERPROFILE\%\bs .codex} and the instructions \code{AGENTS.md}.\\
+Gemini & With \textbf{Gemini CLI}. Use the installer, or unzip \code{FisGraf\_Gemini.zip} and install the \code{fisgraf} folder with \code{gemini extensions install}.\\
 Claude Desktop, Codex and Gemini CLI at once & Run \code{ia/instalar.ps1} (see the README of the repository). It downloads the tool and registers it in the apps it finds, first saving a \code{.bak} copy of each configuration.\\
-Cursor, VS Code and others & MCP server: \code{IA\_fisgraf-cli.exe} with the argument \code{mcp}.\\
+Cursor, VS Code and others & MCP server: \code{fisgraf-cli.exe} with the argument \code{mcp}.\\
 \end{opciones}
 
 The web chats of ChatGPT and Gemini cannot run programs on your computer; that is why Codex and Gemini CLI are used. When it uses the tool, the AI mentions that the results were made with FisGraf, by Martín Álvarez de Araya.
@@ -626,16 +495,13 @@ The web chats of ChatGPT and Gemini cannot run programs on your computer; that i
 Just ask for what you need, for example:
 
 \begin{itemize}
-  \item “Calculate the error of $g = 4\pi^2L/T^2$ with $L = 1.000 \pm 0.001$\,m and $T = 2.007 \pm 0.005$\,s, and use a decimal point”.
   \item “Fit the data in \code{measurements.xlsx} (columns A and B, errors in C) to an exponential and give me $\tau$ with its error”.
   \item “Make a plot with error bars, the fitted line and $R^2$ from these data: …”.
-  \item “Which measurement dominates the error of the density?”.
 \end{itemize}
 
 The AI will use the tool, report the results rounded according to the GUM (with $\chi^2_{\text{red}}$ and $R^2$ when appropriate) and give you the plot files. To touch up a plot, open the \code{.fisgraf.json} it created with FisGraf. To turn it off: \code{/plugin uninstall fisgraf}, delete the skill folder or remove \code{fisgraf} from the MCP configuration.
-\fi\fi
 
-% ------------------------------------------------------------------ 6
+% ------------------------------------------------------------------ 5
 \section{Quick reference}
 
 \subsection{How to write equations}\label{sec:ecuaciones}
@@ -654,16 +520,6 @@ Decimals & Always with a point: \code{0.5*m*v\^{}2}.\\\bottomrule
 
 \subsection{Which method to choose}\label{sec:metodos}
 
-\iffiserr
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.32\linewidth}X@{}}\toprule
-\textbf{Method} & \textbf{When to use it}\\\midrule
-Linear (partial derivatives) & Almost always: $\sigma_f = \sqrt{\sum_i (\partial f/\partial x_i)^2\sigma_i^2}$.\\
-Second order & $f$ is strongly curved or the relative errors are large.\\
-Monte Carlo & You want the most reliable result without assuming linearity.\\
-Kragten & You want the numerical equivalent of the linear method (EURACHEM).\\
-Maximum bound & You are asked for the “maximum error” $\sum_i|\partial f/\partial x_i|\sigma_i$; it is a bound, not a $\sigma$.\\\bottomrule
-\end{tabularx}
-\else
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.32\linewidth}X@{}}\toprule
 \multicolumn{2}{@{}l}{\textbf{\color{azul}Fitting}}\\\midrule
 Automatic & You do not know which: it decides from the model and the errors.\\
@@ -684,9 +540,7 @@ Monte Carlo & You want the most reliable result without assuming linearity.\\
 Kragten & You want the numerical equivalent of the linear method (EURACHEM).\\
 Maximum bound & You are asked for the “maximum error” $\sum_i|\partial f/\partial x_i|\sigma_i$; it is a bound, not a $\sigma$.\\\bottomrule
 \end{tabularx}
-\fi
 
-\iffiserr\else
 \subsection{How to read the results}
 
 \begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
@@ -699,24 +553,13 @@ $R^2$ & What fraction of the variation of y the model explains (1 = perfect). On
 Residuals & They should be scattered at random around 0. If they show a pattern, the model is not the right one.\\
 $|\rho| > 0.95$ & Two parameters can hardly be separated with these data.\\\bottomrule
 \end{tabularx}
-\fi
 
 \textbf{Rounding (GUM):} the uncertainty is given with 1 or 2 significant figures (PDG rule) and the value is rounded to the same decimal place: $9.793 \pm 0.021$, $239 \pm 4$.
 
-% ------------------------------------------------------------------ 7
+% ------------------------------------------------------------------ 6
 \needspace{16\baselineskip}
 \section{Troubleshooting}
 
-\iffiserr
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}X@{}}\toprule
-\textbf{Problem} & \textbf{Solution}\\\midrule
-“Names in the equation: …” & You changed the equation: press \boton{Detect variables}.\\
-Error reading the equation & Check the syntax (section~\ref{sec:ecuaciones}): multiplication between names is written with \code{*} (\code{L*T}, not \code{LT}) and parentheses must be closed.\\
-An error appears when calculating & The equation is not defined at those values (root or logarithm of a negative number, division by zero).\\
-The methods give very different values & $f$ is not linear over the range of your errors: use Monte Carlo.\\
-Windows says “Windows protected your PC” & The \code{.exe} is not digitally signed: press \menu{More info $\rightarrow$ Run anyway}.\\\bottomrule
-\end{tabularx}
-\else
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}X@{}}\toprule
 \textbf{Problem} & \textbf{Solution}\\\midrule
 ““lualatex” was not found” & Install MiKTeX and restart the program.\\
@@ -725,24 +568,23 @@ The first compilation takes long or seems stuck & MiKTeX is installing packages 
 “cell B7 contains “abc”, which is not a number” & The range includes a header or text: start one row lower.\\
 The fit does not converge & Bring the initial values closer, try Nelder–Mead + LM or set limits on the parameters.\\
 The legend or the box covers the data & Change its position in \emph{Style}. With \emph{Custom} you can place it exactly.\\
-“Parameters in the equation: …” & You changed the equation: press \boton{Update parameters} (or \boton{Detect variables} in FisErr).\\
+“Parameters in the equation: …” & You changed the equation: press \boton{Update parameters} (or \boton{Detect variables} in the Propagation tab).\\
 The Excel file changed and it does not show & \menu{Data $\rightarrow$ Reload}.\\
 Windows says “Windows protected your PC” & The \code{.exe} is not digitally signed: press \menu{More info $\rightarrow$ Run anyway}.\\\bottomrule
 \end{tabularx}
-\fi
 
-% ------------------------------------------------------------------ 8
+% ------------------------------------------------------------------ 7
 \section{Author, license and how to cite}\label{sec:licencia}
 
-FisGraf, FisErr and fisgraf-cli are the work of \textbf{Martín Álvarez de Araya} (© 2026, all rights reserved).
+FisGraf and fisgraf-cli are the work of \textbf{Martín Álvarez de Araya} (© 2026, all rights reserved).
 
 \begin{itemize}
   \item \textbf{Free to use} for any purpose (personal, academic, teaching, research or professional): nobody should pay to use it.
   \item \textbf{Mandatory citation:} every use, and every report, article, thesis or presentation with results or plots made with it, must cite the author:
   \begin{center}
-  Álvarez de Araya, M. (2026). \emph{FisGraf and FisErr} (v1.0) [Software].\\ \url{https://github.com/malvarezdam/FisGraf-FisErr}
+  Álvarez de Araya, M. (2026). \emph{FisGraf} (v1.0) [Software].\\ \url{https://github.com/malvarezdam/FisGraf}
   \end{center}
-  In the apps: \menu{Help $\rightarrow$ About $\rightarrow$ Copy citation}.
+  In the application: \menu{Help $\rightarrow$ About $\rightarrow$ Copy citation}.
   \item \textbf{Forbidden} without written permission from the author:
   \begin{itemize}
     \item selling it or charging for it;

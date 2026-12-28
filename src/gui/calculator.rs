@@ -1,5 +1,4 @@
-//! Calculadora de propagación de errores reutilizable: la usan la pestaña
-//! Propagación de FisGraf y la aplicación FisErr. Edita un
+//! Calculadora de errores de la pestaña Propagación: edita un
 //! [`PropagationConfig`] y muestra el resultado de [`propagate`].
 
 use crate::i18n::{Lang, lang, t};

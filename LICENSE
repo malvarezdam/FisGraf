@@ -1,6 +1,6 @@
-FisGraf y FisErr
+FisGraf
 Copyright (c) 2026 Martín Álvarez de Araya (GitHub: malvarezdam)
-https://github.com/malvarezdam/FisGraf-FisErr
+https://github.com/malvarezdam/FisGraf
 
 Todos los derechos reservados, salvo los permisos que se conceden expresamente
 a continuación.
@@ -8,7 +8,7 @@ a continuación.
 LICENCIA DE USO GRATUITO CON ATRIBUCIÓN OBLIGATORIA
 
 1. Definiciones
-   «Software»: FisGraf, FisErr, fisgraf-cli y todo el contenido de este
+   «Software»: FisGraf, fisgraf-cli y todo el contenido de este
    repositorio y de sus versiones publicadas: código fuente, ejecutables,
    documentación, manuales, guías e instrucciones para inteligencia
    artificial, logotipos, ejemplos y datos.
@@ -25,8 +25,8 @@ LICENCIA DE USO GRATUITO CON ATRIBUCIÓN OBLIGATORIA
    ejemplo, en un informe, artículo, tesis, presentación, sitio web o
    publicación que use cálculos o gráficos hechos con él:
 
-       Álvarez de Araya, M. (2026). FisGraf y FisErr (v1.0) [Software].
-       https://github.com/malvarezdam/FisGraf-FisErr
+       Álvarez de Araya, M. (2026). FisGraf (v1.0) [Software].
+       https://github.com/malvarezdam/FisGraf
 
    No se deben eliminar ni alterar los avisos de autoría y de derechos de
    autor del Software.

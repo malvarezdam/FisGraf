@@ -1,5 +1,5 @@
 //! Pestaña Propagación: lista de cálculos de error del proyecto. La
-//! calculadora en sí está en [`crate::gui::calculator`] (la comparte FisErr).
+//! calculadora en sí está en [`crate::gui::calculator`].
 
 use crate::i18n::t;
 use egui::Ui;
