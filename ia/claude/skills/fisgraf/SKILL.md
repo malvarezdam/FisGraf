@@ -33,7 +33,7 @@ Búscalo en este orden y usa el primero que exista:
 
    ```bash
    mkdir -p ~/.fisgraf && curl -fsSL -o ~/.fisgraf/fisgraf-cli.exe https://github.com/malvarezdam/FisGraf/releases/download/v1.0.0/fisgraf-cli.exe
-   echo "d02868b9ebcac1bbab971c676cc378e4f6d7dbfad33e723bd0cbb44cef09bd29 *$HOME/.fisgraf/fisgraf-cli.exe" | sha256sum -c -
+   echo "1f5ecb185c965a2625baabc4aee4f36fcf4b43bae3cf2865052abb4a0d5c2be7 *$HOME/.fisgraf/fisgraf-cli.exe" | sha256sum -c -
    ```
 
    Si la huella no coincide, borra el archivo, no lo ejecutes y avisa al usuario. Si no acepta la descarga, indícale la página y el nombre del archivo para que lo baje a mano.
