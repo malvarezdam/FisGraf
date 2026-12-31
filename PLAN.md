@@ -445,3 +445,7 @@ Copia el mensaje de la fase en un chat nuevo abierto **en esta carpeta**. `CLAUD
   - La versión sigue siendo 1.0.0.
 - [x] **Repositorio de GitHub personalizado** (pedido del usuario, 2026-12-28)
   - README con cabecera propia (logo, insignias en el color de FisGraf y enlaces directos), descripción, temas y etiquetas de issues propios.
+- [x] **Dependencias con fallos conocidos** (pedido del usuario, 2026-12-31)
+  - `calamine` 0.37 → 0.39 (un Excel malicioso podía colgar la app o agotar la memoria), `serde_json` 1.0.158, `url` 2.5.9, `zbus` 5.19.2 y `zvariant` 5.15.2. Sin cambios en el código. Fuente: avisos RUSTSEC, consultados en OSV.
+  - `FisGraf-portable.zip` de la Release v1.0.0 se reemplaza por uno compilado con ellas. La versión sigue siendo 1.0.0.
+  - `fisgraf-cli.exe` y los tres zip de IA de la Release siguen con las dependencias anteriores: cambiarlos exige cambiar también la huella SHA-256 de SKILL.md.
